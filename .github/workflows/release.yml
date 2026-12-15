@@ -1,0 +1,178 @@
+# ---------------------------------------------------------------------------
+# CANONICAL release workflow for JezPress plugins.
+#
+# This file IS the canonical source. Do NOT copy release.yml out of some other
+# plugin repo - that is how it drifted before: two "canonical" copies existed
+# five weeks apart, and the older one was missing a changelog-extraction fix.
+#
+# At scaffold time, substitute: jezpress-woo-custom-fees JezPress Woo Custom Fees JPWCF
+# then verify zero leftover {[A-Z_]*} tokens.
+#
+# SECURITY INVARIANT - do not undo:
+#   Never interpolate ${{ ... }} into a `run:` block. GitHub substitutes those
+#   into the shell script TEXT before bash parses it, and the release version is
+#   derived from the git TAG, which may legally contain ; $ ` ( ). A crafted tag
+#   would execute arbitrary commands with GITHUB_TOKEN in scope. That matters because org members have push (so can create tags) but
+#   not admin (so cannot set secrets) - interpolation hands them a route to read
+#   secrets they are deliberately not trusted with. Pass every value via `env:`
+#   and reference "$VAR" inside the script instead.
+#   The version-consistency gate cannot save you: the first interpolation sits
+#   inside that very step, so an injection runs before the gate can reject it.
+# ---------------------------------------------------------------------------
+name: Release
+
+# Triggered by pushing an annotated tag matching `v*.*.*`.
+#
+# Steps:
+#   1. Verify the tag version matches the plugin header, JPWCF_VERSION
+#      constant, and readme.txt's Stable tag.
+#   2. Build a release zip (forward-slash paths, dev-only files excluded).
+#   3. Extract the changelog section for this version from readme.txt.
+#   4. Create a GitHub release with the zip attached.
+#
+# That is all. The JezPress upload, changelog, dashboard tabs, verification and
+# Google Chat announcement are done by the /release skill, not by CI - see the
+# note after the last step. No repo secrets are needed; do not set
+# JEZPRESS_TOKEN or GCHAT_WEBHOOK_URL.
+
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+
+permissions:
+  contents: write  # required for gh release create
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Extract version from tag
+        id: version
+        run: |
+          TAG_VERSION="${GITHUB_REF#refs/tags/v}"
+          echo "version=$TAG_VERSION" >> "$GITHUB_OUTPUT"
+          echo "Releasing v$TAG_VERSION"
+
+      # SECURITY: every value derived from the git tag is passed via `env:` and
+      # referenced as "$VAR" inside the script. NEVER interpolate ${{ }} into a
+      # `run:` block: GitHub substitutes it into the shell script TEXT before bash
+      # parses it, and a ref name may contain ; $ ` ( ) - so a crafted tag would
+      # execute arbitrary commands with GITHUB_TOKEN in scope.
+      # That matters here because org members have push (so can create tags) but
+      # not admin (so cannot set secrets) - interpolation would hand them a way to
+      # read secrets they are deliberately not trusted with. The version gate below
+      # cannot help: it would already have been bypassed by the injection itself.
+      - name: Verify version consistency
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          TAG="$VERSION"
+
+          HEADER=$(grep -oP "^\s*\*\s*Version:\s*\K[0-9.]+" jezpress-woo-custom-fees.php | head -n1)
+          CONST=$(grep -oP "JPWCF_VERSION'\s*,\s*'\K[0-9.]+" jezpress-woo-custom-fees.php | head -n1)
+          STABLE=$(grep -oP "^Stable tag:\s*\K[0-9.]+" readme.txt | head -n1)
+          # The .pot Project-Id-Version is the fourth bump target named by the
+          # /release skill; gate it too so a stale .pot cannot ship silently.
+          POT=$(grep -oP 'Project-Id-Version: JezPress Woo Custom Fees \K[0-9.]+' languages/jezpress-woo-custom-fees.pot | head -n1)
+
+          fail=0
+          if [ "$HEADER" != "$TAG" ]; then echo "::error::Plugin header version '$HEADER' != tag '$TAG'"; fail=1; fi
+          if [ "$CONST" != "$TAG" ];  then echo "::error::JPWCF_VERSION constant '$CONST' != tag '$TAG'"; fail=1; fi
+          if [ "$STABLE" != "$TAG" ]; then echo "::error::readme.txt Stable tag '$STABLE' != tag '$TAG'"; fail=1; fi
+          if [ "$POT" != "$TAG" ];    then echo "::error::.pot Project-Id-Version '$POT' != tag '$TAG'"; fail=1; fi
+          if [ "$fail" = "1" ]; then exit 1; fi
+          echo "Versions match: $TAG"
+
+      - name: Build release zip
+        id: build
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          STAGING=$(mktemp -d)
+          PLUGIN="$STAGING/jezpress-woo-custom-fees"
+          mkdir -p "$PLUGIN"
+
+          # Copy everything except dev-only artefacts.
+          rsync -a \
+            --exclude='.git' \
+            --exclude='.github' \
+            --exclude='.gitignore' \
+            --exclude='.gitattributes' \
+            --exclude='.claude' \
+            --exclude='CLAUDE.md' \
+            --exclude='PLAN.md' \
+            --exclude='README.md' \
+            --exclude='SECURITY.md' \
+            --exclude='QUICKSTART.md' \
+            --exclude='*.zip' \
+            ./ "$PLUGIN/"
+
+          ZIP="$GITHUB_WORKSPACE/jezpress-woo-custom-fees-$VERSION.zip"
+          (cd "$STAGING" && zip -rq "$ZIP" jezpress-woo-custom-fees)
+
+          echo "zip_path=$ZIP" >> "$GITHUB_OUTPUT"
+          ls -lh "$ZIP"
+          unzip -l "$ZIP" | head -5
+
+      - name: Extract changelog for this version
+        id: changelog
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          # Pull the lines under `= $VERSION =` up to the next `= x.y.z =`
+          # heading in readme.txt. Falls back to a one-liner if not found.
+          # `seen` matters: the same `= X.Y.Z =` heading appears again under
+          # `== Upgrade Notice ==`, and the $0 == v rule is evaluated before the
+          # stop rules, so without it the flag re-arms and the notice paragraph
+          # is appended to the release body.
+          awk -v v="= $VERSION =" '
+            $0 == v && !seen { flag=1; seen=1; next }
+            flag && /^= [0-9]+\.[0-9]+\.[0-9]+ =/ { flag=0 }
+            flag && /^== / { flag=0 }
+            flag { print }
+          ' readme.txt > /tmp/changelog.md
+
+          if [ ! -s /tmp/changelog.md ]; then
+            echo "Release $VERSION." > /tmp/changelog.md
+          fi
+
+          # Wrap with a header and a footer link.
+          {
+            echo "## Changelog"
+            echo
+            cat /tmp/changelog.md
+            echo
+            echo "---"
+            echo "🤖 Released via the [release.yml](.github/workflows/release.yml) GitHub Actions workflow."
+          } > /tmp/notes.md
+
+          echo "Notes:"
+          cat /tmp/notes.md
+
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          VERSION: ${{ steps.version.outputs.version }}
+          ZIP_PATH: ${{ steps.build.outputs.zip_path }}
+        run: |
+          gh release create "v$VERSION" \
+            "$ZIP_PATH" \
+            --title "v$VERSION" \
+            --notes-file /tmp/notes.md
+
+      # Deliberately NOTHING after this step. CI used to also upload to JezPress
+      # and post to Google Chat when the JEZPRESS_TOKEN / GCHAT_WEBHOOK_URL repo
+      # secrets were set. Both were removed (2026-09-25) because the /release
+      # skill owns them: its local upload is followed by the per-version
+      # changelog, the dashboard tabs and the jezpress-release-verifier gate, and
+      # its Chat card is threaded and held until the verifier passes. A second CI
+      # path either double-uploaded, or went red ~30 days after the token secret
+      # was set (the JezPress token expires), producing failures on releases that
+      # had in fact shipped. Do not re-add either step; improve /release instead.

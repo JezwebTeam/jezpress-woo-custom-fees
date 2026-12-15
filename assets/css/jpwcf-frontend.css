@@ -1,0 +1,111 @@
+/**
+ * JezPress Woo Custom Fees - front end
+ *
+ * Fee breakdown on cart, checkout and order pages, the order-received info box
+ * and the HS code / origin line under order items. Visually matches
+ * Customs Fees for WooCommerce so switching plugins changes nothing a customer
+ * can see.
+ */
+
+/* Cart / checkout breakdown (inside the fee amount cell) */
+.jpwcf-fees-breakdown {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	font-size: 0.9em;
+	color: #666;
+}
+
+.jpwcf-fees-breakdown .jpwcf-fee-item {
+	display: flex;
+	justify-content: space-between;
+	padding: 5px 0;
+	border-bottom: 1px dotted #ddd;
+}
+
+.jpwcf-fees-breakdown .jpwcf-fee-item:last-child {
+	border-bottom: none;
+}
+
+.jpwcf-fees-breakdown .jpwcf-fee-label {
+	color: #515151;
+	flex: 1;
+	margin-right: 5px;
+}
+
+.jpwcf-fees-breakdown .jpwcf-fee-amount {
+	font-weight: 600;
+	color: #333;
+}
+
+.jpwcf-fee-item::before,
+.jpwcf-fee-item::after {
+	content: none !important;
+	display: none !important;
+}
+
+/* Order totals (thank-you page, My Account) */
+.jpwcf-fees-breakdown-wrapper {
+	display: block;
+	width: 100%;
+	text-align: left;
+}
+
+.jpwcf-fees-breakdown-wrapper .jpwcf-fee-item {
+	display: block !important;
+	margin: 0 0 5px 0 !important;
+	padding: 0 !important;
+	border: none !important;
+	background: none !important;
+	list-style: none !important;
+}
+
+.jpwcf-fees-breakdown-wrapper .jpwcf-fee-label {
+	display: inline;
+	margin-right: 5px;
+}
+
+.jpwcf-fees-breakdown-wrapper strong {
+	display: inline;
+	margin-left: 0;
+}
+
+/* HS code / origin under order item names */
+.jpwcf-order-customs {
+	color: #666;
+	font-size: 0.9em;
+}
+
+/* Order received info box */
+.jpwcf-order-info-box {
+	background-color: #f8f9fa;
+	border: 1px solid #e0e0e0;
+	border-radius: 4px;
+	padding: 15px 20px;
+	margin: 30px 0;
+}
+
+.jpwcf-order-info-box h3 {
+	margin: 0 0 8px;
+	color: #333;
+	font-size: 14px;
+	font-weight: 600;
+}
+
+.jpwcf-order-info-box p,
+.jpwcf-order-info-box .jpwcf-disclaimer {
+	margin: 0;
+	color: #666;
+	font-size: 13px;
+	line-height: 1.5;
+}
+
+@media (max-width: 600px) {
+	.jpwcf-fees-breakdown .jpwcf-fee-item {
+		flex-direction: column;
+	}
+
+	.jpwcf-fees-breakdown .jpwcf-fee-amount {
+		margin-top: 5px;
+	}
+}

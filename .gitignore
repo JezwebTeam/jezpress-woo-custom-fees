@@ -1,0 +1,39 @@
+# Claude Code — commit the reusable .claude/ bundle (standards, agents, skill, scripts).
+# Never commit permission settings: settings.local.json is the machine-local cache
+# (it records approved commands verbatim, secrets included), and settings.json is
+# per-person too - permissions live in each developer's ~/.claude/settings.json
+# (standard since 2026-12-04).
+.claude/settings.local.json
+.claude/settings.json
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*~
+
+# Build artifacts
+*.zip
+*.tar.gz
+
+# Dependencies
+node_modules/
+vendor/
+
+# Logs
+*.log
+
+# Local notes / scratch
+test prompt.txt
+.env
+.env.local
+
+# Note: PLAN.md and .claude/LEDGER.md ARE committed (team-visible / resumable
+# build state and the append-only release ledger). Both are excluded from the
+# release ZIP at build time (release.yml), not from git.
+.playwright-mcp/
+ref/

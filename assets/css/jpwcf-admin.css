@@ -1,0 +1,1330 @@
+/**
+ * JezPress Woo Custom Fees - admin styles.
+ *
+ * Settings section (WooCommerce > Settings > Tax > Customs & Import Fees),
+ * product fields, order screen and the plugin's own admin page. Rule-editor
+ * styles carried over from Customs Fees for WooCommerce (GPLv2+) so the screen
+ * looks the same after switching.
+ *
+ * @package JezPress\WooCustomFees
+ * @since   1.0.0
+ */
+
+
+/* ==========================================================================
+   Animations
+   ========================================================================== */
+
+@keyframes fadeIn {
+	from { opacity: 0; }
+	to   { opacity: 1; }
+}
+
+/* ==========================================================================
+   Rules section + table layout
+   ========================================================================== */
+
+.jpwcf-rules-section {
+	max-width: 100%;
+	overflow: visible;
+}
+
+.jpwcf-rules-table-wrapper {
+	position: relative;
+	max-width: 100%;
+	margin: 0 0 10px;
+	overflow-x: auto;
+}
+
+.jpwcf-rules-table {
+	width: 100%;
+	min-width: 700px;
+	margin-top: 20px;
+	table-layout: fixed;
+	border-collapse: collapse;
+}
+
+.jpwcf-rules-table th {
+	text-align: left;
+}
+
+.jpwcf-rules-table th,
+.jpwcf-rules-table td {
+	padding: 8px;
+	vertical-align: middle;
+}
+
+.jpwcf-rules-table .button-small {
+	margin: 0 5px;
+}
+
+/* Layout-shift prevention: fixed row height in view mode (edit row sets height:auto). */
+.jpwcf-rules-table tbody tr {
+	height: 38px;
+	transition: opacity 0.3s;
+}
+
+/* Legacy 6-column layout (nth-child) — kept for backwards compatibility. */
+.jpwcf-rules-table th:nth-child(1),
+.jpwcf-rules-table td:nth-child(1),
+.jpwcf-rules-table th:nth-child(2),
+.jpwcf-rules-table td:nth-child(2),
+.jpwcf-rules-table th:nth-child(3),
+.jpwcf-rules-table td:nth-child(3) {
+	width: 18%;
+	min-width: 120px;
+}
+
+.jpwcf-rules-table th:nth-child(4),
+.jpwcf-rules-table td:nth-child(4) {
+	width: 12%;
+	min-width: 90px;
+}
+
+.jpwcf-rules-table th:nth-child(5),
+.jpwcf-rules-table td:nth-child(5) {
+	width: 14%;
+	min-width: 100px;
+}
+
+.jpwcf-rules-table th:nth-child(6),
+.jpwcf-rules-table td:nth-child(6) {
+	width: 20%;
+	min-width: 160px;
+}
+
+/* Current 9-column layout via jpwcf-col-* classes. */
+.jpwcf-rules-table .jpwcf-col-label,
+.jpwcf-rules-table .jpwcf-col-countries,
+.jpwcf-rules-table .jpwcf-col-products {
+	width: 15%;
+}
+
+.jpwcf-rules-table .jpwcf-col-type,
+.jpwcf-rules-table .jpwcf-col-valuation,
+.jpwcf-rules-table .jpwcf-col-depends,
+.jpwcf-rules-table .jpwcf-col-stacking {
+	width: 10%;
+}
+
+.jpwcf-rules-table .jpwcf-col-rate {
+	width: 7%;
+}
+
+.jpwcf-rules-table .jpwcf-col-actions {
+	width: 8%;
+}
+
+/* Inline cell content */
+.jpwcf-rules-table .jpwcf-priority-meta {
+	color: #666;
+	font-size: 11px;
+}
+
+.jpwcf-rules-table .jpwcf-priority-meta .dashicons {
+	font-size: 14px;
+	vertical-align: middle;
+	cursor: help;
+}
+
+.jpwcf-rules-table .jpwcf-criteria-icon {
+	font-size: 14px;
+}
+
+.jpwcf-rules-table .jpwcf-empty-cell {
+	color: #999;
+	font-size: 11px;
+}
+
+.no-rules td {
+	padding: 20px;
+	color: #646970;
+	font-style: italic;
+	text-align: center;
+}
+
+/* ==========================================================================
+   Rule row (view mode)
+   ========================================================================== */
+
+.jpwcf-rule-row td {
+	background: #fff;
+	transition: background-color 0.2s;
+}
+
+.jpwcf-rule-row:hover td {
+	background: #f8f9fa;
+}
+
+/* ==========================================================================
+   Rule row (editing mode)
+   ========================================================================== */
+
+.jpwcf-rule-editing {
+	height: auto;
+	background: #f0f6fc !important;
+	border: 1px solid #0073aa;
+}
+
+.jpwcf-rule-editing td {
+	position: relative;
+	padding: 6px 4px;
+	overflow: visible;
+}
+
+.jpwcf-rule-editing input[type="text"],
+.jpwcf-rule-editing input[type="number"] {
+	width: calc(100% - 4px);
+	max-width: 100%;
+	padding: 4px 6px;
+	font-size: 13px;
+	border: 1px solid #8c8f94;
+	box-sizing: border-box;
+}
+
+.jpwcf-rule-editing select:not(.select2-hidden-accessible) {
+	width: 100%;
+	max-width: 100%;
+	padding: 4px;
+	font-size: 13px;
+	border: 1px solid #8c8f94;
+	box-sizing: border-box;
+}
+
+/* Select2 / SelectWoo widgets inside the editing row. */
+.jpwcf-rule-editing .wc-enhanced-select,
+.jpwcf-country-select {
+	width: 100% !important;
+	min-width: 150px !important;
+	max-width: 100% !important;
+}
+
+.jpwcf-rule-editing .select2-container {
+	display: block !important;
+	width: 100% !important;
+	max-width: 100% !important;
+	box-sizing: border-box !important;
+}
+
+.jpwcf-rule-editing .select2-container--default .select2-selection--single {
+	height: 28px;
+	padding: 0 20px 0 5px;
+	font-size: 13px;
+	line-height: 26px;
+}
+
+/* ==========================================================================
+   Rule row form fields (JS-rendered edit/add rows)
+   ========================================================================== */
+
+.jpwcf-rule-field {
+	width: 100%;
+	max-width: 100%;
+}
+
+.jpwcf-rule-row .jpwcf-rule-field {
+	width: 100%;
+}
+
+/* Unified 5px vertical gap between stacked form controls in a rule row.
+   (Field-to-help/required text gap is the tighter 2px via the help/required
+   element's own margin-top below.)
+   For Select2-enhanced fields the original <select> is display:none, so the
+   gap is applied to the visible .select2-container sibling instead. */
+.jpwcf-rule-row .jpwcf-rule-field--label,
+.jpwcf-rule-row .jpwcf-rule-field--match-type,
+.jpwcf-rule-row .jpwcf-rule-field--category,
+.jpwcf-rule-row .jpwcf-rule-field--category + .select2-container {
+	margin-bottom: 5px;
+}
+
+.jpwcf-rule-row .jpwcf-rule-field--country {
+	width: 47%;
+}
+
+.jpwcf-rule-row .jpwcf-rule-field--rate {
+	width: 80px;
+}
+
+.jpwcf-rule-row .jpwcf-field-help {
+	display: block;
+	margin-top: 2px;
+	color: #666;
+	font-size: 11px;
+}
+
+.jpwcf-rule-row .jpwcf-field-help--inline {
+	display: inline-block;
+}
+
+.jpwcf-rule-row .jpwcf-field-required {
+	display: block;
+	margin-top: 2px;
+	color: #999;
+	font-size: 11px;
+}
+
+.jpwcf-rule-row .jpwcf-stacking-help span {
+	display: none;
+}
+
+.jpwcf-rule-row .jpwcf-stacking-help span.is-visible {
+	display: inline;
+}
+
+.jpwcf-rule-row .is-hidden {
+	display: none;
+}
+
+/* ==========================================================================
+   Rule badges
+   ========================================================================== */
+
+.jpwcf-rule-badge {
+	display: inline-block;
+	padding: 3px 8px;
+	color: #fff;
+	font-size: 11px;
+	font-weight: 600;
+	line-height: 1;
+	border-radius: 3px;
+}
+
+.jpwcf-rule-badge--valuation        { background: #2271b1; }
+.jpwcf-rule-badge--dependency       { background: #8261a1; }
+.jpwcf-rule-badge--stacking-add     { background: #46b450; }
+.jpwcf-rule-badge--stacking-override{ background: #f0ad4e; }
+.jpwcf-rule-badge--stacking-exclusive { background: #dc3232; }
+
+/* ==========================================================================
+   Rules header (title + actions row)
+   ========================================================================== */
+
+.jpwcf-rules-header {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 15px;
+	justify-content: space-between;
+	align-items: flex-start;
+	margin: 30px 0 20px;
+}
+
+.jpwcf-rules-header h3 {
+	margin: 0;
+	font-size: 1.3em;
+}
+
+.jpwcf-rules-header p {
+	margin: 0;
+	color: #666;
+	font-size: 14px;
+}
+
+.jpwcf-rules-header-info {
+	flex: 1;
+}
+
+.jpwcf-rules-header-title {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin-bottom: 10px;
+}
+
+.jpwcf-rules-header-title h3,
+.jpwcf-rules-header-info p {
+	margin: 0;
+}
+
+.jpwcf-rules-header-actions {
+	align-self: flex-start;
+}
+
+.jpwcf-rules-divider {
+	margin: 40px 0 30px;
+	border-top: 1px solid #c3c4c7;
+}
+
+/* ==========================================================================
+   Help link under header
+   ========================================================================== */
+
+.jpwcf-help-link-under {
+	display: inline-flex;
+	align-items: center;
+	margin-top: 10px;
+	color: #2271b1;
+	font-size: 13px;
+	text-decoration: none;
+}
+
+.jpwcf-help-link-under:hover {
+	color: #135e96;
+	text-decoration: none;
+}
+
+.jpwcf-help-link-under:hover .jpwcf-help-text {
+	text-decoration: underline;
+}
+
+.jpwcf-help-link-under .dashicons-info {
+	color: #2271b1;
+}
+
+/* ==========================================================================
+   Buttons (add / delete / confirm states)
+   ========================================================================== */
+
+.jpwcf-add-rule,
+.jpwcf-delete-all {
+	white-space: nowrap;
+}
+
+.jpwcf-add-rule:hover {
+	background: #f0f0f1;
+	border-color: #0a4b78;
+	color: #0a4b78;
+}
+
+.jpwcf-delete-all {
+	color: #d63638;
+	border-color: #d63638;
+}
+
+.jpwcf-delete-all:hover:not(.confirm-delete) {
+	background: #fbeaea;
+	border-color: #d63638;
+	color: #d63638;
+}
+
+.jpwcf-delete-all.confirm-delete {
+	background: #d63638 !important;
+	border-color: #d63638 !important;
+	color: #fff !important;
+}
+
+.jpwcf-delete-rule:hover {
+	color: #d63638;
+	border-color: #d63638;
+}
+
+.jpwcf-delete-warning {
+	margin-left: 10px;
+	color: #d63638;
+	font-size: 13px;
+	font-weight: 600;
+	animation: fadeIn 0.3s ease-in;
+}
+
+.button.confirm-delete,
+.button.confirm-replace {
+	background: #d63638;
+	border-color: #d63638;
+	color: #fff;
+}
+
+.button.confirm-delete:hover,
+.button.confirm-replace:hover {
+	background: #b32d2e;
+	color: #fff;
+}
+
+/* ==========================================================================
+   Preset loader
+   ========================================================================== */
+
+.jpwcf-preset-loader {
+	margin: 40px 0 30px;
+}
+
+.jpwcf-preset-loader h3 {
+	margin: 0 0 15px;
+	font-size: 1.3em;
+}
+
+.jpwcf-preset-loader p {
+	margin-bottom: 20px;
+}
+
+.jpwcf-preset-loader button {
+	margin-right: 10px;
+	margin-bottom: 5px;
+}
+
+.jpwcf-preset-loader select,
+.jpwcf-preset-loader .select2-container {
+	min-width: 280px;
+	margin-right: 10px;
+}
+
+.jpwcf-preset-loader .jpwcf-replace-preset {
+	background: #2271b1;
+	border-color: #2271b1;
+	color: #fff;
+}
+
+.jpwcf-preset-loader .jpwcf-replace-preset:hover:not(.confirm-replace) {
+	background: #135e96;
+	border-color: #135e96;
+	color: #fff;
+}
+
+.jpwcf-preset-loader .jpwcf-replace-preset.confirm-replace {
+	background: #d63638 !important;
+	border-color: #d63638 !important;
+	color: #fff !important;
+}
+
+/* Match WooCommerce Select2 dimensions. */
+.jpwcf-preset-loader .select2-container .select2-selection--single {
+	height: 32px;
+	line-height: 30px;
+}
+
+.jpwcf-preset-loader .select2-container--default .select2-selection--single .select2-selection__rendered {
+	padding-right: 20px;
+	padding-left: 8px;
+	line-height: 30px;
+}
+
+.jpwcf-preset-loader .select2-container--default .select2-selection--single .select2-selection__arrow {
+	height: 30px;
+}
+
+#jpwcf-preset-select {
+	width: 280px;
+	max-width: 100%;
+}
+
+#jpwcf-preset-description {
+	margin-top: 10px;
+}
+
+/* ==========================================================================
+   Default origin select
+   ========================================================================== */
+
+#jpwcf_default_origin_select {
+	width: 350px;
+	max-width: 50%;
+}
+
+.jpwcf-default-origin-help {
+	display: block;
+	margin: 2px 0 8px 24px;
+	color: #666;
+}
+
+/* ==========================================================================
+   Notices container
+   ========================================================================== */
+
+.jpwcf-notices-container {
+	margin-bottom: 20px;
+}
+
+.jpwcf-notices-container > .notice {
+	margin-bottom: 10px;
+}
+
+/* ==========================================================================
+   Product edit screen (Country of Origin Select2)
+   ========================================================================== */
+
+#_jpwcf_country_of_origin {
+	width: 250px;
+}
+
+#_jpwcf_country_of_origin + .select2-container,
+span[aria-labelledby="select2-_jpwcf_country_of_origin-container"] {
+	width: 250px !important;
+}
+
+#select2-_jpwcf_country_of_origin-results {
+	max-width: 250px !important;
+}
+
+.jpwcf-product-fields-heading {
+	margin: 10px 12px 5px;
+	font-size: 14px;
+	font-weight: 600;
+}
+
+.jpwcf-hs-code-help {
+	margin: -10px 0 10px 154px;
+	color: #666;
+	font-size: 12px;
+}
+
+/* ==========================================================================
+   Admin meta box (edit screen) / order item meta
+   ========================================================================== */
+
+.jpwcf-fees-breakdown-list {
+	margin: 10px 0;
+	padding-left: 20px;
+}
+
+.jpwcf-fees-breakdown-list li {
+	margin: 5px 0;
+}
+
+.jpwcf-fees-divider {
+	margin: 10px 0;
+}
+
+.jpwcf-section-divider {
+	margin: 15px 0;
+}
+
+.jpwcf-product-customs-list {
+	margin: 10px 0 0 20px;
+}
+
+.jpwcf-order-item-meta {
+	margin-top: 0.5em;
+}
+
+/* ==========================================================================
+   Onboarding notice
+   ========================================================================== */
+
+.jpwcf-dismiss-notice {
+	margin-left: 15px;
+}
+
+/* ==========================================================================
+   Modal (WooCommerce-style)
+   ========================================================================== */
+
+.jpwcf-modal {
+	position: fixed;
+	top: 0;
+	right: 0;
+	bottom: 0;
+	left: 0;
+	z-index: 160000;
+}
+
+.jpwcf-modal-backdrop {
+	position: fixed;
+	top: 0;
+	right: 0;
+	bottom: 0;
+	left: 0;
+	z-index: 159990;
+	background: rgba(0, 0, 0, 0.6);
+}
+
+.jpwcf-modal-content {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	z-index: 160000;
+	display: flex;
+	flex-direction: column;
+	width: 90%;
+	max-width: 600px;
+	max-height: 90vh;
+	background: #fff;
+	border-radius: 4px;
+	box-shadow: 0 3px 30px rgba(0, 0, 0, 0.2);
+	transform: translate(-50%, -50%);
+}
+
+.jpwcf-modal-header {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	padding: 20px;
+	border-bottom: 1px solid #e0e0e0;
+}
+
+.jpwcf-modal-header h2 {
+	margin: 0;
+	color: #333;
+	font-size: 18px;
+	font-weight: 600;
+}
+
+.jpwcf-modal-close {
+	padding: 0;
+	background: none;
+	border: none;
+	color: #999;
+	font-size: 20px;
+	cursor: pointer;
+}
+
+.jpwcf-modal-close:hover {
+	color: #333;
+}
+
+.jpwcf-modal-body {
+	flex: 1;
+	padding: 20px;
+	overflow-y: auto;
+}
+
+.jpwcf-modal-footer {
+	padding: 20px;
+	border-top: 1px solid #e0e0e0;
+	text-align: right;
+}
+
+/* ==========================================================================
+   Help section (inside modal)
+   ========================================================================== */
+
+.jpwcf-help-section {
+	margin-bottom: 30px;
+}
+
+.jpwcf-help-section:last-child {
+	margin-bottom: 0;
+}
+
+.jpwcf-help-section h3 {
+	margin: 0 0 15px;
+	color: #333;
+	font-size: 14px;
+	font-weight: 600;
+}
+
+.jpwcf-help-section h3 .dashicons {
+	margin-right: 5px;
+	color: #2271b1;
+	font-size: 18px;
+	vertical-align: middle;
+}
+
+.jpwcf-help-section h3 .dashicons-lightbulb {
+	color: #f0ad4e;
+}
+
+.jpwcf-help-section ol,
+.jpwcf-help-section ul {
+	margin: 0;
+	padding-left: 25px;
+	color: #555;
+	font-size: 14px;
+	line-height: 1.8;
+}
+
+.jpwcf-help-section li {
+	margin-bottom: 8px;
+}
+
+.jpwcf-help-section .jpwcf-badge {
+	display: inline-block;
+	min-width: 70px;
+	padding: 4px 10px;
+	color: #fff;
+	font-size: 12px;
+	font-weight: 600;
+	text-align: center;
+	border-radius: 3px;
+}
+
+.jpwcf-help-section .jpwcf-badge-stack     { background: #46b450; }
+.jpwcf-help-section .jpwcf-badge-override  { background: #f0ad4e; }
+.jpwcf-help-section .jpwcf-badge-exclusive { background: #dc3232; }
+
+.jpwcf-stacking-modes {
+	margin-top: 10px;
+}
+
+.jpwcf-stacking-mode {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin-bottom: 10px;
+}
+
+/* ==========================================================================
+   Select2 dropdown overflow guard
+   ========================================================================== */
+
+.jpwcf-admin-page .select2-container--open .select2-dropdown {
+	min-width: 200px !important;
+	max-width: 400px !important;
+}
+
+/* ==========================================================================
+   Country select stacking gap (From above To)
+   ========================================================================== */
+
+.jpwcf-country-select[data-field="from_country"] + .select2-container {
+	margin-bottom: 5px;
+}
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+
+@media screen and (max-width: 1024px) {
+	.jpwcf-rules-table {
+		font-size: 12px;
+	}
+
+	.jpwcf-rules-table th,
+	.jpwcf-rules-table td {
+		padding: 6px 4px;
+	}
+
+	.jpwcf-rule-editing input,
+	.jpwcf-rule-editing select {
+		font-size: 12px;
+	}
+}
+
+@media screen and (max-width: 768px) {
+	#jpwcf_default_origin_select {
+		width: 100% !important;
+		margin-top: 10px;
+		margin-left: 0 !important;
+	}
+
+	.jpwcf-rules-header {
+		flex-direction: column;
+		align-items: flex-start;
+	}
+
+	.jpwcf-add-rule,
+	.jpwcf-delete-all {
+		width: auto;
+		min-width: 100px;
+		padding: 3px 8px;
+		font-size: 13px;
+	}
+
+	.jpwcf-preset-loader {
+		display: flex;
+		flex-direction: column;
+		gap: 10px;
+	}
+
+	.jpwcf-preset-loader select,
+	.jpwcf-preset-loader .select2-container {
+		width: 100% !important;
+		min-width: 0;
+		margin-right: 0;
+		margin-bottom: 10px;
+	}
+
+	.jpwcf-preset-loader button {
+		width: 100%;
+		margin-right: 0;
+	}
+
+	.jpwcf-rules-table-wrapper {
+		overflow-x: auto;
+		-webkit-overflow-scrolling: touch;
+	}
+
+	.jpwcf-rules-table {
+		min-width: 700px;
+	}
+
+	.jpwcf-stacking-select {
+		width: 100%;
+	}
+
+	.jpwcf-modal-content {
+		position: fixed;
+		top: 0;
+		left: 0;
+		width: 100%;
+		height: 100%;
+		max-width: none;
+		max-height: none;
+		border-radius: 0;
+		transform: none;
+	}
+}
+
+@media screen and (max-width: 480px) {
+	.jpwcf-rules-table {
+		font-size: 12px;
+	}
+
+	.jpwcf-rules-table th,
+	.jpwcf-rules-table td {
+		padding: 5px;
+	}
+
+	.jpwcf-help-link-under {
+		font-size: 12px;
+	}
+
+	.button {
+		padding: 5px 10px;
+		font-size: 13px;
+	}
+}
+
+/* ---- admin-improvements.css ---- */
+
+/**
+ * Customs Fees for WooCommerce - Admin UI Improvements
+ *
+ * @package JPWCF
+ * @since 1.1.4
+ */
+
+/* Responsive layout for settings */
+@media (max-width: 768px) {
+  .jpwcf-settings-row {
+    flex-direction: column !important;
+  }
+}
+
+/* Rule table improvements */
+.jpwcf-rules-table {
+  border-collapse: collapse;
+}
+
+.jpwcf-rules-table tbody tr:hover {
+  background-color: #f6f7f7;
+}
+
+.jpwcf-rules-table tbody tr.jpwcf-rule-editing {
+  background-color: #f0f8ff;
+  border: 2px solid #2271b1;
+}
+
+.jpwcf-rules-table tbody tr.jpwcf-rule-editing td {
+  padding: 15px 10px;
+  vertical-align: top;
+}
+
+/* Priority field styling */
+.jpwcf-priority-field {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.jpwcf-priority-field label {
+  font-size: 11px;
+  color: #666;
+  margin: 0;
+}
+
+.jpwcf-priority-field input {
+  width: 60px;
+}
+
+/* Stacking mode styling */
+.jpwcf-stacking-help {
+  font-size: 11px;
+  color: #666;
+  margin-top: 5px;
+  line-height: 1.4;
+}
+
+.jpwcf-stacking-help .dashicons {
+  font-size: 14px;
+  vertical-align: middle;
+  margin-right: 2px;
+}
+
+/* Enhanced select styling */
+.jpwcf-rules-table .select2-container {
+  width: 100% !important;
+}
+
+.jpwcf-rules-table .select2-container--default .select2-selection--single,
+.jpwcf-rules-table .select2-container--default .select2-selection--multiple {
+  min-height: 30px;
+  border-color: #8c8f94;
+}
+
+/* Fix Select2 search box */
+.jpwcf-admin-page .select2-container--default .select2-search--dropdown .select2-search__field {
+  width: 100% !important;
+  box-sizing: border-box;
+}
+
+/* Fix country arrow icon position */
+.jpwcf-rules-table td .dashicons-arrow-right-alt {
+  vertical-align: middle;
+  margin: 0 5px;
+  color: #666;
+}
+
+/* Force the custom origin Select2 dropdown to match the select width */
+#jpwcf_custom_default_origin + .select2-container {
+  width: 350px !important;
+}
+
+#jpwcf_custom_origin_wrapper .select2-container {
+  width: 200px !important;
+}
+
+/* Fix Select2 dropdown z-index to prevent overlap */
+.jpwcf-admin-page .select2-container--open {
+  z-index: 999999 !important;
+}
+
+/* Product Edit Page - HS Code help text styling */
+.jpwcf-hs-code-help {
+  font-style: italic;
+}
+
+.jpwcf-hs-code-help a {
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.jpwcf-hs-code-help a:hover {
+  text-decoration: underline;
+}
+
+/* Country of Origin dropdown styling is now in admin.css */
+
+.jpwcf-admin-page .select2-dropdown {
+  z-index: 999999 !important;
+}
+
+/* Remove custom tooltip - use browser default */
+.jpwcf-rules-table .dashicons-info {
+  cursor: help;
+}
+
+/* Ensure priority tooltip is interactive */
+.jpwcf-rules-table input[name="jpwcf_rule_priority"],
+.jpwcf-rules-table .dashicons-info {
+  position: relative;
+  z-index: 1;
+}
+
+/* Make sure the info icon is visible and hoverable */
+.jpwcf-rules-table td .dashicons-info[title] {
+  cursor: help !important;
+  pointer-events: auto !important;
+  position: relative !important;
+  z-index: 10 !important;
+  display: inline-block !important;
+}
+
+/* Ensure the parent containers don't block tooltips */
+.jpwcf-rules-table td {
+  overflow: visible !important;
+}
+
+/* Make sure priority input doesn't block the tooltip */
+.jpwcf-rules-table input[name="jpwcf_rule_priority"] {
+  position: relative;
+  z-index: 1;
+}
+
+/* Fix select dropdown overlap and text visibility */
+.jpwcf-rules-table select {
+  padding-right: 25px !important;
+  min-width: 100px;
+}
+
+/* WooCommerce Tax Options Style Consistency */
+.jpwcf-settings-wrapper .form-table {
+  margin-top: 0;
+  margin-bottom: 20px;
+}
+
+.jpwcf-settings-wrapper .form-table th {
+  width: 200px;
+  padding: 20px 10px 20px 0;
+  vertical-align: top;
+}
+
+.jpwcf-settings-wrapper .form-table th label {
+  font-weight: normal;
+  color: #23282d;
+  font-size: 14px;
+  line-height: 1.3;
+}
+
+.jpwcf-settings-wrapper .form-table td {
+  padding: 20px 10px;
+  vertical-align: top;
+}
+
+.jpwcf-settings-wrapper .form-table .woocommerce-help-tip {
+  margin-left: 4px;
+}
+
+.jpwcf-settings-wrapper .form-table .description {
+  display: block;
+  margin-top: 2px;
+  margin-bottom: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #666;
+  font-style: normal;
+}
+
+.jpwcf-rules-table select[name="jpwcf_rule_type"],
+.jpwcf-rules-table select[name="jpwcf_rule_stacking"] {
+  width: 100% !important;
+  padding-right: 25px !important;
+}
+
+/* Button improvements */
+.jpwcf-rules-table .button {
+  padding: 4px 12px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.jpwcf-rules-table .button-primary {
+  background: #2271b1;
+  border-color: #2271b1;
+}
+
+.jpwcf-rules-table .button-primary:hover {
+  background: #135e96;
+  border-color: #135e96;
+}
+
+/* Category and HS code display */
+.jpwcf-product-criteria {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.jpwcf-product-criteria .dashicons {
+  font-size: 14px;
+  vertical-align: middle;
+  margin-right: 4px;
+}
+
+/* Settings panel improvements */
+.jpwcf-global-settings,
+.jpwcf-help-guide {
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.jpwcf-global-settings h3,
+.jpwcf-help-guide h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Pro tips box */
+.jpwcf-pro-tips {
+  margin-top: 20px;
+  padding: 10px;
+  background: #fff;
+  border-left: 3px solid #2271b1;
+  font-size: 13px;
+}
+
+/* No rules message */
+.jpwcf-rules-table .no-rules td {
+  text-align: center;
+  padding: 40px 20px;
+  color: #666;
+  font-style: italic;
+}
+
+/* Loading state */
+.jpwcf-loading {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.jpwcf-loading::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 20px;
+  height: 20px;
+  margin: -10px 0 0 -10px;
+  border: 2px solid #2271b1;
+  border-radius: 50%;
+  border-top-color: transparent;
+  animation: jpwcf-spin 1s linear infinite;
+}
+
+@keyframes jpwcf-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ==========================================================================
+   Plugin admin page (Overview / Documentation / License)
+   ========================================================================== */
+
+.jpwcf-card {
+	background: #fff;
+	padding: 20px;
+	border: 1px solid #c3c4c7;
+	box-shadow: 0 1px 1px rgba(0, 0, 0, 0.04);
+	margin-bottom: 20px;
+}
+
+.jpwcf-card h2 {
+	margin-top: 0;
+	padding-bottom: 10px;
+	border-bottom: 1px solid #eee;
+}
+
+/* Badge styles */
+.jpwcf-badge {
+	display: inline-block;
+	padding: 3px 8px;
+	border-radius: 3px;
+	font-size: 12px;
+	font-weight: 600;
+	text-transform: uppercase;
+	margin-left: 10px;
+	vertical-align: middle;
+}
+
+.jpwcf-badge-active {
+	background: #00a32a;
+	color: #fff;
+}
+
+.jpwcf-badge-inactive {
+	background: #d63638;
+	color: #fff;
+}
+
+.jpwcf-badge-expired {
+	background: #dba617;
+	color: #fff;
+}
+
+/* Form styles */
+.jpwcf-settings-form .form-table th {
+	width: 200px;
+}
+
+.jpwcf-settings-form .form-table td {
+	padding: 15px 10px;
+}
+
+/* License info styles */
+.jpwcf-license-info p {
+	margin: 8px 0;
+}
+
+.jpwcf-license-info strong {
+	display: inline-block;
+	min-width: 120px;
+}
+
+/* Notice styles */
+.jpwcf-notice {
+	padding: 10px 15px;
+	margin: 15px 0;
+	border-left: 4px solid #72aee6;
+	background: #f0f6fc;
+}
+
+.jpwcf-notice-success {
+	border-left-color: #00a32a;
+	background: #f0f9f0;
+}
+
+.jpwcf-notice-error {
+	border-left-color: #d63638;
+	background: #fcf0f0;
+}
+
+.jpwcf-notice-warning {
+	border-left-color: #dba617;
+	background: #fcf9e8;
+}
+
+/* Loading spinner */
+.jpwcf-spinner {
+	display: inline-block;
+	width: 20px;
+	height: 20px;
+	border: 3px solid #f3f3f3;
+	border-top: 3px solid #0073aa;
+	border-radius: 50%;
+	animation: jpwcf-spin 1s linear infinite;
+	vertical-align: middle;
+	margin-left: 10px;
+}
+
+@keyframes jpwcf-spin {
+	0% { transform: rotate(0deg); }
+	100% { transform: rotate(360deg); }
+}
+
+/* Button styles */
+.jpwcf-button-group {
+	margin-top: 15px;
+}
+
+.jpwcf-button-group .button {
+	margin-right: 10px;
+}
+
+/* Responsive */
+@media screen and (max-width: 782px) {
+	.jpwcf-settings-form .form-table th {
+		width: 100%;
+		display: block;
+		padding-bottom: 5px;
+	}
+
+	.jpwcf-license-info strong {
+		display: block;
+		margin-bottom: 3px;
+	}
+}
+
+.jpwcf-tab-content {
+	margin-top: 20px;
+}
+
+.jpwcf-status-table th {
+	width: 280px;
+	font-weight: 600;
+}
+
+.jpwcf-docs ul,
+.jpwcf-docs ol {
+	margin-left: 1.5em;
+}
+
+.jpwcf-docs ul {
+	list-style: disc;
+}
+
+.jpwcf-code-list {
+	list-style: none !important;
+	margin-left: 0 !important;
+}
+
+/* ==========================================================================
+   Rule editor additions
+   ========================================================================== */
+
+.jpwcf-inline-notice {
+	margin: 10px 0 !important;
+}
+
+.jpwcf-rule-editing .jpwcf-category-wrap {
+	margin-top: 6px;
+}
+
+.jpwcf-rule-editing .jpwcf-hs-code {
+	margin-top: 6px;
+	width: 100%;
+}
+
+.jpwcf-modal[hidden],
+.jpwcf-inline-notice[hidden],
+#jpwcf-preset-description[hidden] {
+	display: none !important;
+}

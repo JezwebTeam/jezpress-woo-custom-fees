@@ -1,0 +1,1702 @@
+# Copyright (C) 2026 Jezweb
+# This file is distributed under the GPL-2.0+.
+msgid ""
+msgstr ""
+"Project-Id-Version: JezPress Woo Custom Fees 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/jezpress-woo-custom-fees\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-15T04:17:04+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: jezpress-woo-custom-fees\n"
+
+#. Plugin Name of the plugin
+#: jezpress-woo-custom-fees.php
+#: includes/class-jpwcf-admin.php:77
+#: includes/class-jpwcf-admin.php:131
+msgid "JezPress Woo Custom Fees"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: jezpress-woo-custom-fees.php
+msgid "https://jezpress.com/plugins/jezpress-woo-custom-fees"
+msgstr ""
+
+#. Description of the plugin
+#: jezpress-woo-custom-fees.php
+msgid "Adds customs and import fees to WooCommerce orders based on destination country, product origin, category and HS code."
+msgstr ""
+
+#. Author of the plugin
+#: jezpress-woo-custom-fees.php
+msgid "Jezweb"
+msgstr ""
+
+#. Author URI of the plugin
+#: jezpress-woo-custom-fees.php
+msgid "https://jezpress.com"
+msgstr ""
+
+#: includes/class-jpwcf-admin.php:78
+msgid "Custom Fees"
+msgstr ""
+
+#: includes/class-jpwcf-admin.php:125
+msgid "Overview"
+msgstr ""
+
+#: includes/class-jpwcf-admin.php:126
+msgid "Documentation"
+msgstr ""
+
+#: includes/class-jpwcf-admin.php:127
+#: includes/class-jpwcf-license.php:329
+msgid "License"
+msgstr ""
+
+#: includes/class-jpwcf-admin.php:167
+msgid "Switched over: the settings, rules and product data of Customs Fees for WooCommerce were imported, and that plugin was deactivated."
+msgstr ""
+
+#: includes/class-jpwcf-admin.php:168
+msgid "The settings, rules and product data of Customs Fees for WooCommerce were imported again."
+msgstr ""
+
+#: includes/class-jpwcf-admin.php:169
+msgid "No Customs Fees for WooCommerce data was found, so nothing was imported."
+msgstr ""
+
+#: includes/class-jpwcf-admin.php:170
+msgid "The data of Customs Fees for WooCommerce was imported, but that plugin is network-activated, so it keeps calculating the fees on this site. A network administrator has to deactivate it in Network Admin > Plugins."
+msgstr ""
+
+#: includes/class-jpwcf-admin.php:171
+msgid "An import from Customs Fees for WooCommerce is already running. Try again in a few minutes."
+msgstr ""
+
+#: includes/class-jpwcf-admin.php:172
+msgid "The import could not be saved, so nothing was switched over. Try again; if it keeps failing, see WooCommerce > Status > Logs (source jezpress-woo-custom-fees)."
+msgstr ""
+
+#: includes/class-jpwcf-admin.php:198
+msgid "Status"
+msgstr ""
+
+#: includes/class-jpwcf-admin.php:202
+msgid "Fee calculation"
+msgstr ""
+
+#: includes/class-jpwcf-admin.php:205
+msgid "Paused"
+msgstr ""
+
+#: includes/class-jpwcf-admin.php:206
+msgid "Customs Fees for WooCommerce is active and still calculates the fees."
+msgstr ""
+
+#: includes/class-jpwcf-admin.php:208
+msgid "Active"
+msgstr ""
+
+#: includes/class-jpwcf-admin.php:213
+#: includes/class-jpwcf-admin.php:303
+msgid "Rules"
+msgstr ""
+
+#: includes/class-jpwcf-admin.php:216
+msgid "Manage rules and settings"
+msgstr ""
+
+#: includes/class-jpwcf-admin.php:220
+msgid "Products with a Country of Origin"
+msgstr ""
+
+#. translators: 1: products with an origin, 2: published products.
+#: includes/class-jpwcf-admin.php:224
+#, php-format
+msgid "%1$s of %2$s"
+msgstr ""
+
+#: includes/class-jpwcf-admin.php:229
+msgid "Imported from Customs Fees for WooCommerce"
+msgstr ""
+
+#: includes/class-jpwcf-admin.php:232
+msgid "Not yet."
+msgstr ""
+
+#: includes/class-jpwcf-admin.php:232
+msgid "Nothing to import: that plugin was never used on this site."
+msgstr ""
+
+#. translators: 1: date and time, 2: version, 3: rules, 4: HS codes, 5: origins.
+#: includes/class-jpwcf-admin.php:238
+#, php-format
+msgid "%1$s from version %2$s: %3$d rules, %4$d HS codes, %5$d countries of origin."
+msgstr ""
+
+#: includes/class-jpwcf-admin.php:254
+msgid "Switching imports the latest rules, settings and product data from Customs Fees for WooCommerce and deactivates it, in one step. Nothing is deleted: its data stays in place, so you can switch back."
+msgstr ""
+
+#: includes/class-jpwcf-admin.php:255
+#: includes/class-jpwcf-migration.php:1049
+msgid "Switch now"
+msgstr ""
+
+#: includes/class-jpwcf-admin.php:257
+msgid "Import again only if you changed something in Customs Fees for WooCommerce after switching. It replaces the rules and settings here with that plugin's (unless it has no rules: an empty rule list never replaces the rules here), and every product HS code and origin that plugin has a value for. Products it has no value for keep theirs; a value removed there since the last import is removed here."
+msgstr ""
+
+#: includes/class-jpwcf-admin.php:258
+msgid "Import again from Customs Fees for WooCommerce"
+msgstr ""
+
+#: includes/class-jpwcf-admin.php:258
+msgid "This replaces the current rules, settings and product customs data with those of Customs Fees for WooCommerce. Continue?"
+msgstr ""
+
+#: includes/class-jpwcf-admin.php:287
+#: includes/class-jpwcf-wc-settings.php:474
+msgid "How it works"
+msgstr ""
+
+#: includes/class-jpwcf-admin.php:289
+msgid "Give each product a Country of Origin, and an HS code if your rules use them (Products > Edit > Inventory tab, Quick Edit, Bulk Edit or CSV import)."
+msgstr ""
+
+#. translators: %s: link to the settings section.
+#: includes/class-jpwcf-admin.php:294
+#, php-format
+msgid "Add rules under %s, or start from a preset."
+msgstr ""
+
+#: includes/class-jpwcf-admin.php:295
+msgid "WooCommerce > Settings > Tax > Customs & Import Fees"
+msgstr ""
+
+#: includes/class-jpwcf-admin.php:299
+msgid "At the cart and checkout, each shipped product is matched against the rules by its origin, the shipping destination, its category and its HS code. The matching fees are added as one \"Customs & Import Fees\" line with a per-rule breakdown."
+msgstr ""
+
+#: includes/class-jpwcf-admin.php:300
+msgid "The breakdown is saved with the order and shown on the order screen, the thank-you page, the customer's account and in emails."
+msgstr ""
+
+#: includes/class-jpwcf-admin.php:305
+msgid "Countries:"
+msgstr ""
+
+#: includes/class-jpwcf-admin.php:305
+msgid "origin and destination; either may be \"Any\", and \"EU Countries\" matches every EU member state."
+msgstr ""
+
+#: includes/class-jpwcf-admin.php:306
+msgid "Products:"
+msgstr ""
+
+#: includes/class-jpwcf-admin.php:306
+msgid "all products, a set of categories, an HS code pattern (6109* for a prefix, 61,62 for a list), or category and HS code together."
+msgstr ""
+
+#: includes/class-jpwcf-admin.php:307
+msgid "Rate:"
+msgstr ""
+
+#: includes/class-jpwcf-admin.php:307
+msgid "a percentage of the customs value, or a flat amount per matching cart line."
+msgstr ""
+
+#: includes/class-jpwcf-admin.php:308
+msgid "Valuation:"
+msgstr ""
+
+#: includes/class-jpwcf-admin.php:308
+msgid "FOB uses the product value; CIF adds a proportional share of shipping; CIF + Insurance also adds the insurance percentage. A rule may override the global method."
+msgstr ""
+
+#: includes/class-jpwcf-admin.php:309
+msgid "Depends on:"
+msgstr ""
+
+#: includes/class-jpwcf-admin.php:309
+msgid "adds other rules' fees to this rule's base, for taxes charged on duty (for example GST on duty)."
+msgstr ""
+
+#: includes/class-jpwcf-admin.php:310
+msgid "Stacking:"
+msgstr ""
+
+#: includes/class-jpwcf-admin.php:310
+msgid "Stack adds to other matching rules; Override replaces lower-priority rules; Exclusive applies this rule alone. Higher priority is checked first."
+msgstr ""
+
+#: includes/class-jpwcf-admin.php:313
+msgid "Switching from Customs Fees for WooCommerce"
+msgstr ""
+
+#: includes/class-jpwcf-admin.php:315
+msgid "On activation this plugin copies that plugin's settings, rules, notice dismissals and product HS codes and countries of origin, then deactivates it. Its data is left in place."
+msgstr ""
+
+#: includes/class-jpwcf-admin.php:316
+msgid "The fee line keeps the same name, \"Customs & Import Fees\", so accounting and shipping integrations that read it are unaffected."
+msgstr ""
+
+#: includes/class-jpwcf-admin.php:317
+msgid "Orders placed before the switch keep showing their customs breakdown."
+msgstr ""
+
+#: includes/class-jpwcf-admin.php:318
+msgid "While both plugins are active, this one stays paused so the fee is never charged twice."
+msgstr ""
+
+#: includes/class-jpwcf-admin.php:321
+msgid "For developers"
+msgstr ""
+
+#: includes/class-jpwcf-admin.php:322
+msgid "Filters:"
+msgstr ""
+
+#. translators: %s: theme folder path.
+#: includes/class-jpwcf-admin.php:334
+#, php-format
+msgid "Templates can be overridden by copying them from the plugin's templates folder to %s in your theme."
+msgstr ""
+
+#. translators: 1: destination country, 2: origin country
+#: includes/class-jpwcf-calculator.php:498
+#, php-format
+msgid "Import Fees (%1$s from %2$s)"
+msgstr ""
+
+#. translators: %s: destination country
+#: includes/class-jpwcf-calculator.php:505
+#, php-format
+msgid "Customs & Import Fees (%s)"
+msgstr ""
+
+#: includes/class-jpwcf-cart.php:108
+#: includes/class-jpwcf-order-admin.php:43
+#: includes/class-jpwcf-product-data.php:236
+#: includes/class-jpwcf-wc-settings.php:98
+msgid "Customs & Import Fees"
+msgstr ""
+
+#: includes/class-jpwcf-display.php:187
+#: includes/class-jpwcf-product-data.php:332
+#: includes/class-jpwcf-product-data.php:471
+#: includes/class-jpwcf-product-data.php:521
+#: includes/class-jpwcf-product-data.php:597
+#: includes/class-jpwcf-product-data.php:653
+msgid "HS Code"
+msgstr ""
+
+#: includes/class-jpwcf-display.php:190
+#: includes/class-jpwcf-product-data.php:475
+msgid "Origin"
+msgstr ""
+
+#: includes/class-jpwcf-display.php:201
+#: includes/class-jpwcf-order-admin.php:110
+#: includes/class-jpwcf-order-admin.php:154
+msgid "HS Code:"
+msgstr ""
+
+#: includes/class-jpwcf-display.php:205
+#: includes/class-jpwcf-order-admin.php:113
+#: includes/class-jpwcf-order-admin.php:157
+msgid "Origin:"
+msgstr ""
+
+#: includes/class-jpwcf-display.php:254
+#: includes/class-jpwcf-display.php:264
+#: templates/order-customs-info.php:20
+msgid "Customs & Import Information"
+msgstr ""
+
+#: includes/class-jpwcf-display.php:256
+#: includes/class-jpwcf-display.php:265
+msgid "Estimated import duties and taxes based on destination country."
+msgstr ""
+
+#: includes/class-jpwcf-display.php:257
+#: includes/class-jpwcf-display.php:266
+msgid "Total customs fees:"
+msgstr ""
+
+#: includes/class-jpwcf-display.php:258
+#: includes/class-jpwcf-display.php:267
+msgid "These are estimated fees based on current rates. Actual fees may vary depending on customs regulations and carrier handling charges."
+msgstr ""
+
+#: includes/class-jpwcf-display.php:307
+#: includes/class-jpwcf-display.php:315
+msgid "Customs Fees Applied:"
+msgstr ""
+
+#: includes/class-jpwcf-license.php:302
+msgid "License deactivated for this plugin on this site."
+msgstr ""
+
+#: includes/class-jpwcf-license.php:303
+msgid "Not deactivated: this site lives in a subfolder, and the license server would release the activation of the site at the root of the domain instead. Use the JezPress dashboard."
+msgstr ""
+
+#: includes/class-jpwcf-license.php:304
+msgid "No license key to deactivate."
+msgstr ""
+
+#: includes/class-jpwcf-license.php:305
+msgid "The license server did not confirm the deactivation. Nothing was changed."
+msgstr ""
+
+#: includes/class-jpwcf-license.php:324
+msgid "Settings"
+msgstr ""
+
+#: includes/class-jpwcf-migration.php:993
+#: includes/class-jpwcf-wc-settings.php:599
+msgid "You do not have permission to do this."
+msgstr ""
+
+#: includes/class-jpwcf-migration.php:1038
+msgid "JezPress Woo Custom Fees is paused."
+msgstr ""
+
+#: includes/class-jpwcf-migration.php:1040
+msgid "Customs Fees for WooCommerce is network-activated, so it keeps calculating the fees on every site. To switch over, activate this plugin on each site that charges customs fees, then have a network administrator deactivate Customs Fees for WooCommerce in Network Admin > Plugins. Each site then brings over whatever changed there on its next page load."
+msgstr ""
+
+#: includes/class-jpwcf-migration.php:1042
+msgid "Customs Fees for WooCommerce is still active, so it keeps calculating the fees. Switch over to import its latest rules and products and deactivate it in one step."
+msgstr ""
+
+#: includes/class-jpwcf-notices.php:210
+#: includes/class-jpwcf-notices.php:241
+msgid "Customs Fees Warning"
+msgstr ""
+
+#: includes/class-jpwcf-notices.php:211
+msgid "These rules depend on each other in a loop, so each is calculated on its own base instead:"
+msgstr ""
+
+#. translators: %s: comma-separated list of rule names.
+#: includes/class-jpwcf-notices.php:245
+#, php-format
+msgid "These rules depend on another rule that your stacking settings remove, so their fee is calculated on an incomplete base: %s. Review the priority and stacking mode of any override or exclusive rules for the same destination."
+msgstr ""
+
+#: includes/class-jpwcf-notices.php:282
+msgid "Customs & Import Fees:"
+msgstr ""
+
+#. translators: %d: number of products.
+#: includes/class-jpwcf-notices.php:288
+#, php-format
+msgid "%d product needs Country of Origin data to calculate customs fees correctly."
+msgid_plural "%d products need Country of Origin data to calculate customs fees correctly."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-jpwcf-notices.php:298
+msgid "All products have Country of Origin data. Configure your customs rules to start calculating fees."
+msgstr ""
+
+#: includes/class-jpwcf-notices.php:304
+msgid "Go to Products"
+msgstr ""
+
+#: includes/class-jpwcf-notices.php:306
+msgid "Configure Rules"
+msgstr ""
+
+#: includes/class-jpwcf-notices.php:307
+msgid "Close and don't show"
+msgstr ""
+
+#: includes/class-jpwcf-order-admin.php:79
+msgid "Fees Breakdown:"
+msgstr ""
+
+#: includes/class-jpwcf-order-admin.php:85
+msgid "Total:"
+msgstr ""
+
+#: includes/class-jpwcf-order-admin.php:87
+msgid "Total Customs Fees:"
+msgstr ""
+
+#: includes/class-jpwcf-order-admin.php:89
+msgid "These fees were calculated based on the destination country and cart value."
+msgstr ""
+
+#: includes/class-jpwcf-order-admin.php:91
+msgid "No customs fees applied to this order."
+msgstr ""
+
+#: includes/class-jpwcf-order-admin.php:120
+msgid "Product Customs Information:"
+msgstr ""
+
+#: includes/class-jpwcf-presets.php:54
+msgid "US General Import (10%)"
+msgstr ""
+
+#: includes/class-jpwcf-presets.php:55
+msgid "⚠️ BASIC RULE: Only for general US imports. For China→US, use the China preset instead. This rule may stack with country-specific rules unless set to \"Exclusive\"."
+msgstr ""
+
+#: includes/class-jpwcf-presets.php:66
+msgid "US Tariff (General)"
+msgstr ""
+
+#: includes/class-jpwcf-presets.php:74
+msgid "China to US Import Tariffs (2026)"
+msgstr ""
+
+#: includes/class-jpwcf-presets.php:75
+msgid "⚠️ COMPLETE PRESET: Clear existing rules before applying! Applies representative China→US tariffs for the durable regime after the IEEPA tariffs were struck down in February 2026 (MFN base + Section 301, plus Section 232 where applicable). Rates are per-category representatives, not exact HTS duties. Excludes the temporary Section 122 import surcharge in effect through 24 July 2026. Confirm exact duties for your products."
+msgstr ""
+
+#: includes/class-jpwcf-presets.php:87
+msgid "China Apparel (Section 301)"
+msgstr ""
+
+#: includes/class-jpwcf-presets.php:101
+msgid "China Electronics (Section 301)"
+msgstr ""
+
+#: includes/class-jpwcf-presets.php:115
+msgid "China Solar/Semiconductors (50%)"
+msgstr ""
+
+#: includes/class-jpwcf-presets.php:129
+msgid "China Electric Vehicles (Section 301)"
+msgstr ""
+
+#: includes/class-jpwcf-presets.php:143
+msgid "China Auto Parts (Section 301 + 232)"
+msgstr ""
+
+#: includes/class-jpwcf-presets.php:158
+msgid "China Steel (Section 301 + 232)"
+msgstr ""
+
+#: includes/class-jpwcf-presets.php:173
+msgid "China Aluminum (Section 301 + 232)"
+msgstr ""
+
+#: includes/class-jpwcf-presets.php:187
+msgid "China Batteries (Section 301)"
+msgstr ""
+
+#: includes/class-jpwcf-presets.php:201
+msgid "China Medical Syringes/Needles (100%)"
+msgstr ""
+
+#: includes/class-jpwcf-presets.php:216
+msgid "China Appliances (Section 301 + 232)"
+msgstr ""
+
+#: includes/class-jpwcf-presets.php:231
+msgid "China Industrial Machinery (Section 301)"
+msgstr ""
+
+#: includes/class-jpwcf-presets.php:245
+msgid "China Footwear (Section 301)"
+msgstr ""
+
+#: includes/class-jpwcf-presets.php:259
+msgid "China Leather Goods & Bags"
+msgstr ""
+
+#: includes/class-jpwcf-presets.php:273
+msgid "China Toys & Games"
+msgstr ""
+
+#: includes/class-jpwcf-presets.php:287
+msgid "China Chemical Products (Section 301)"
+msgstr ""
+
+#: includes/class-jpwcf-presets.php:301
+msgid "China General Import (MFN)"
+msgstr ""
+
+#: includes/class-jpwcf-presets.php:310
+msgid "India to US (25%)"
+msgstr ""
+
+#: includes/class-jpwcf-presets.php:311
+msgid "US reciprocal tariff for goods from India - 25%"
+msgstr ""
+
+#: includes/class-jpwcf-presets.php:320
+msgid "US Tariff (India)"
+msgstr ""
+
+#: includes/class-jpwcf-presets.php:329
+msgid "EU to US Import Tariffs (2025 Agreement)"
+msgstr ""
+
+#: includes/class-jpwcf-presets.php:330
+msgid "⚠️ COMPLETE EU PRESET: 15% tariff on all 27 EU member states per Aug 2025 trade agreement. Special handling for cars, semiconductors, pharmaceuticals. Aircraft parts and generic pharma exempt."
+msgstr ""
+
+#: includes/class-jpwcf-presets.php:341
+msgid "US-EU Tariff (Germany)"
+msgstr ""
+
+#: includes/class-jpwcf-presets.php:353
+msgid "US-EU Tariff (France)"
+msgstr ""
+
+#: includes/class-jpwcf-presets.php:365
+msgid "US-EU Tariff (Italy)"
+msgstr ""
+
+#: includes/class-jpwcf-presets.php:377
+msgid "US-EU Tariff (Spain)"
+msgstr ""
+
+#: includes/class-jpwcf-presets.php:389
+msgid "US-EU Tariff (Netherlands)"
+msgstr ""
+
+#: includes/class-jpwcf-presets.php:401
+msgid "US-EU Tariff (Belgium)"
+msgstr ""
+
+#: includes/class-jpwcf-presets.php:413
+msgid "US-EU Tariff (Poland)"
+msgstr ""
+
+#: includes/class-jpwcf-presets.php:425
+msgid "US-EU Tariff (Austria)"
+msgstr ""
+
+#: includes/class-jpwcf-presets.php:437
+msgid "US-EU Tariff (Sweden)"
+msgstr ""
+
+#: includes/class-jpwcf-presets.php:449
+msgid "US-EU Tariff (Denmark)"
+msgstr ""
+
+#: includes/class-jpwcf-presets.php:461
+msgid "US-EU Tariff (Finland)"
+msgstr ""
+
+#: includes/class-jpwcf-presets.php:473
+msgid "US-EU Tariff (Ireland)"
+msgstr ""
+
+#: includes/class-jpwcf-presets.php:485
+msgid "US-EU Tariff (Portugal)"
+msgstr ""
+
+#: includes/class-jpwcf-presets.php:497
+msgid "US-EU Tariff (Greece)"
+msgstr ""
+
+#: includes/class-jpwcf-presets.php:509
+msgid "US-EU Tariff (Czech Rep.)"
+msgstr ""
+
+#: includes/class-jpwcf-presets.php:521
+msgid "US-EU Tariff (Hungary)"
+msgstr ""
+
+#: includes/class-jpwcf-presets.php:533
+msgid "US-EU Tariff (Romania)"
+msgstr ""
+
+#: includes/class-jpwcf-presets.php:545
+msgid "US-EU Tariff (Bulgaria)"
+msgstr ""
+
+#: includes/class-jpwcf-presets.php:557
+msgid "US-EU Tariff (Slovakia)"
+msgstr ""
+
+#: includes/class-jpwcf-presets.php:569
+msgid "US-EU Tariff (Croatia)"
+msgstr ""
+
+#: includes/class-jpwcf-presets.php:581
+msgid "US-EU Tariff (Slovenia)"
+msgstr ""
+
+#: includes/class-jpwcf-presets.php:593
+msgid "US-EU Tariff (Lithuania)"
+msgstr ""
+
+#: includes/class-jpwcf-presets.php:605
+msgid "US-EU Tariff (Latvia)"
+msgstr ""
+
+#: includes/class-jpwcf-presets.php:617
+msgid "US-EU Tariff (Estonia)"
+msgstr ""
+
+#: includes/class-jpwcf-presets.php:629
+msgid "US-EU Tariff (Luxembourg)"
+msgstr ""
+
+#: includes/class-jpwcf-presets.php:641
+msgid "US-EU Tariff (Cyprus)"
+msgstr ""
+
+#: includes/class-jpwcf-presets.php:653
+msgid "US-EU Tariff (Malta)"
+msgstr ""
+
+#: includes/class-jpwcf-presets.php:660
+msgid "UK to US (10%)"
+msgstr ""
+
+#: includes/class-jpwcf-presets.php:661
+msgid "US reciprocal tariff for goods from United Kingdom - 10%"
+msgstr ""
+
+#: includes/class-jpwcf-presets.php:670
+msgid "US Tariff (UK)"
+msgstr ""
+
+#: includes/class-jpwcf-presets.php:677
+msgid "Japan to US (15%)"
+msgstr ""
+
+#: includes/class-jpwcf-presets.php:678
+msgid "US reciprocal tariff for goods from Japan - 15%"
+msgstr ""
+
+#: includes/class-jpwcf-presets.php:687
+msgid "US Tariff (Japan)"
+msgstr ""
+
+#: includes/class-jpwcf-presets.php:694
+msgid "Brazil to US (10%)"
+msgstr ""
+
+#: includes/class-jpwcf-presets.php:695
+msgid "US reciprocal tariff for goods from Brazil - 10%"
+msgstr ""
+
+#: includes/class-jpwcf-presets.php:704
+msgid "US Tariff (Brazil)"
+msgstr ""
+
+#: includes/class-jpwcf-presets.php:711
+msgid "Switzerland to US (39%)"
+msgstr ""
+
+#: includes/class-jpwcf-presets.php:712
+msgid "US reciprocal tariff for goods from Switzerland - 39%"
+msgstr ""
+
+#: includes/class-jpwcf-presets.php:721
+#: includes/class-jpwcf-presets.php:1021
+msgid "US Tariff (Switzerland)"
+msgstr ""
+
+#: includes/class-jpwcf-presets.php:730
+msgid "Vietnam to US (20%)"
+msgstr ""
+
+#: includes/class-jpwcf-presets.php:731
+msgid "US reciprocal tariff for goods from Vietnam - 20%"
+msgstr ""
+
+#: includes/class-jpwcf-presets.php:740
+#: includes/class-jpwcf-presets.php:1127
+msgid "US Tariff (Vietnam)"
+msgstr ""
+
+#: includes/class-jpwcf-presets.php:747
+msgid "Thailand to US (19%)"
+msgstr ""
+
+#: includes/class-jpwcf-presets.php:748
+msgid "US reciprocal tariff for goods from Thailand - 19%"
+msgstr ""
+
+#: includes/class-jpwcf-presets.php:757
+#: includes/class-jpwcf-presets.php:1138
+msgid "US Tariff (Thailand)"
+msgstr ""
+
+#: includes/class-jpwcf-presets.php:764
+msgid "Indonesia to US (19%)"
+msgstr ""
+
+#: includes/class-jpwcf-presets.php:765
+msgid "US reciprocal tariff for goods from Indonesia - 19%"
+msgstr ""
+
+#: includes/class-jpwcf-presets.php:774
+#: includes/class-jpwcf-presets.php:1160
+msgid "US Tariff (Indonesia)"
+msgstr ""
+
+#: includes/class-jpwcf-presets.php:783
+msgid "Bangladesh to US (20%)"
+msgstr ""
+
+#: includes/class-jpwcf-presets.php:784
+msgid "US reciprocal tariff for goods from Bangladesh - 20%"
+msgstr ""
+
+#: includes/class-jpwcf-presets.php:793
+msgid "US Tariff (Bangladesh)"
+msgstr ""
+
+#: includes/class-jpwcf-presets.php:800
+msgid "Pakistan to US (19%)"
+msgstr ""
+
+#: includes/class-jpwcf-presets.php:801
+msgid "US reciprocal tariff for goods from Pakistan - 19%"
+msgstr ""
+
+#: includes/class-jpwcf-presets.php:810
+msgid "US Tariff (Pakistan)"
+msgstr ""
+
+#: includes/class-jpwcf-presets.php:819
+msgid "South Korea to US (15%)"
+msgstr ""
+
+#: includes/class-jpwcf-presets.php:820
+msgid "US reciprocal tariff for goods from South Korea - 15%"
+msgstr ""
+
+#: includes/class-jpwcf-presets.php:829
+msgid "US Tariff (South Korea)"
+msgstr ""
+
+#: includes/class-jpwcf-presets.php:836
+msgid "Taiwan to US (20%)"
+msgstr ""
+
+#: includes/class-jpwcf-presets.php:837
+msgid "US reciprocal tariff for goods from Taiwan - 20%"
+msgstr ""
+
+#: includes/class-jpwcf-presets.php:846
+msgid "US Tariff (Taiwan)"
+msgstr ""
+
+#: includes/class-jpwcf-presets.php:855
+msgid "Turkey to US (15%)"
+msgstr ""
+
+#: includes/class-jpwcf-presets.php:856
+msgid "US reciprocal tariff for goods from Turkey - 15%"
+msgstr ""
+
+#: includes/class-jpwcf-presets.php:865
+msgid "US Tariff (Turkey)"
+msgstr ""
+
+#: includes/class-jpwcf-presets.php:872
+msgid "Israel to US (15%)"
+msgstr ""
+
+#: includes/class-jpwcf-presets.php:873
+msgid "US reciprocal tariff for goods from Israel - 15%"
+msgstr ""
+
+#: includes/class-jpwcf-presets.php:882
+msgid "US Tariff (Israel)"
+msgstr ""
+
+#: includes/class-jpwcf-presets.php:891
+msgid "South Africa to US (30%)"
+msgstr ""
+
+#: includes/class-jpwcf-presets.php:892
+msgid "US reciprocal tariff for goods from South Africa - 30%"
+msgstr ""
+
+#: includes/class-jpwcf-presets.php:901
+msgid "US Tariff (South Africa)"
+msgstr ""
+
+#: includes/class-jpwcf-presets.php:908
+msgid "Nigeria to US (15%)"
+msgstr ""
+
+#: includes/class-jpwcf-presets.php:909
+msgid "US reciprocal tariff for goods from Nigeria - 15%"
+msgstr ""
+
+#: includes/class-jpwcf-presets.php:918
+msgid "US Tariff (Nigeria)"
+msgstr ""
+
+#: includes/class-jpwcf-presets.php:927
+msgid "New Zealand to US (15%)"
+msgstr ""
+
+#: includes/class-jpwcf-presets.php:928
+msgid "US reciprocal tariff for goods from New Zealand - 15%"
+msgstr ""
+
+#: includes/class-jpwcf-presets.php:937
+msgid "US Tariff (New Zealand)"
+msgstr ""
+
+#: includes/class-jpwcf-presets.php:945
+msgid "UK VAT & Duty"
+msgstr ""
+
+#: includes/class-jpwcf-presets.php:946
+msgid "UK import VAT (20%) and duty for international shipments"
+msgstr ""
+
+#: includes/class-jpwcf-presets.php:955
+msgid "UK VAT (Import)"
+msgstr ""
+
+#: includes/class-jpwcf-presets.php:968
+msgid "UK Duty (Import)"
+msgstr ""
+
+#: includes/class-jpwcf-presets.php:977
+msgid "Canada GST & Duty"
+msgstr ""
+
+#: includes/class-jpwcf-presets.php:978
+msgid "Canadian GST and import duties"
+msgstr ""
+
+#: includes/class-jpwcf-presets.php:987
+msgid "Canada GST (Import)"
+msgstr ""
+
+#: includes/class-jpwcf-presets.php:1000
+msgid "Canada Duty (Import)"
+msgstr ""
+
+#: includes/class-jpwcf-presets.php:1011
+msgid "US High Tariff Countries (30%+)"
+msgstr ""
+
+#: includes/class-jpwcf-presets.php:1012
+msgid "Countries with 30% or higher US reciprocal tariffs"
+msgstr ""
+
+#: includes/class-jpwcf-presets.php:1032
+msgid "US Tariff (Syria)"
+msgstr ""
+
+#: includes/class-jpwcf-presets.php:1043
+msgid "US Tariff (Myanmar)"
+msgstr ""
+
+#: includes/class-jpwcf-presets.php:1054
+msgid "US Tariff (Laos)"
+msgstr ""
+
+#: includes/class-jpwcf-presets.php:1065
+msgid "US Tariff (Iraq)"
+msgstr ""
+
+#: includes/class-jpwcf-presets.php:1076
+msgid "US Tariff (Serbia)"
+msgstr ""
+
+#: includes/class-jpwcf-presets.php:1087
+msgid "US Tariff (Algeria)"
+msgstr ""
+
+#: includes/class-jpwcf-presets.php:1098
+msgid "US Tariff (Bosnia)"
+msgstr ""
+
+#: includes/class-jpwcf-presets.php:1109
+msgid "US Tariff (Libya)"
+msgstr ""
+
+#: includes/class-jpwcf-presets.php:1117
+msgid "US-Southeast Asia All Countries"
+msgstr ""
+
+#: includes/class-jpwcf-presets.php:1118
+msgid "All Southeast Asian countries with US reciprocal tariffs"
+msgstr ""
+
+#: includes/class-jpwcf-presets.php:1149
+msgid "US Tariff (Malaysia)"
+msgstr ""
+
+#: includes/class-jpwcf-presets.php:1171
+msgid "US Tariff (Philippines)"
+msgstr ""
+
+#: includes/class-jpwcf-presets.php:1182
+msgid "US Tariff (Cambodia)"
+msgstr ""
+
+#: includes/class-jpwcf-presets.php:1193
+msgid "US Tariff (Brunei)"
+msgstr ""
+
+#: includes/class-jpwcf-presets.php:1201
+msgid "Australia GST & Duty"
+msgstr ""
+
+#: includes/class-jpwcf-presets.php:1202
+msgid "Australian GST (10%) and duty on imported goods"
+msgstr ""
+
+#: includes/class-jpwcf-presets.php:1211
+msgid "Australia GST (Import)"
+msgstr ""
+
+#: includes/class-jpwcf-presets.php:1224
+msgid "Australia Duty (Import)"
+msgstr ""
+
+#: includes/class-jpwcf-presets.php:1233
+msgid "New Zealand GST & Duty"
+msgstr ""
+
+#: includes/class-jpwcf-presets.php:1234
+msgid "New Zealand GST (15%) and duty on imported goods"
+msgstr ""
+
+#: includes/class-jpwcf-presets.php:1243
+msgid "New Zealand GST (Import)"
+msgstr ""
+
+#: includes/class-jpwcf-presets.php:1256
+msgid "New Zealand Duty (Import)"
+msgstr ""
+
+#: includes/class-jpwcf-presets.php:1265
+msgid "EU VAT & Duty"
+msgstr ""
+
+#: includes/class-jpwcf-presets.php:1266
+msgid "EU import VAT (20%) and duty for international shipments"
+msgstr ""
+
+#: includes/class-jpwcf-presets.php:1275
+msgid "EU VAT (Import)"
+msgstr ""
+
+#: includes/class-jpwcf-presets.php:1288
+msgid "EU Duty (Import)"
+msgstr ""
+
+#: includes/class-jpwcf-product-data.php:242
+msgid "HS/Tariff Code"
+msgstr ""
+
+#: includes/class-jpwcf-product-data.php:243
+msgid "e.g., 6109.10 or 6109.10.0012"
+msgstr ""
+
+#: includes/class-jpwcf-product-data.php:245
+msgid "Harmonized System code for customs classification. This helps calculate accurate import duties."
+msgstr ""
+
+#. translators: %s: link to an HS code lookup
+#: includes/class-jpwcf-product-data.php:252
+#, php-format
+msgid "You can %s"
+msgstr ""
+
+#: includes/class-jpwcf-product-data.php:253
+msgid "find HS codes here"
+msgstr ""
+
+#: includes/class-jpwcf-product-data.php:261
+#: includes/class-jpwcf-product-data.php:347
+#: includes/class-jpwcf-product-data.php:527
+#: includes/class-jpwcf-product-data.php:598
+#: includes/class-jpwcf-product-data.php:658
+msgid "Country of Origin"
+msgstr ""
+
+#: includes/class-jpwcf-product-data.php:263
+msgid "Select the country where this product was manufactured. This determines which customs rules apply."
+msgstr ""
+
+#: includes/class-jpwcf-product-data.php:264
+#: includes/class-jpwcf-product-data.php:267
+msgid "Select a country"
+msgstr ""
+
+#. translators: %s: parent product HS code
+#: includes/class-jpwcf-product-data.php:337
+#, php-format
+msgid "Leave empty to use parent product HS code: %s"
+msgstr ""
+
+#: includes/class-jpwcf-product-data.php:338
+#: includes/class-jpwcf-product-data.php:353
+msgid "Not set"
+msgstr ""
+
+#. translators: %s: parent product country of origin
+#: includes/class-jpwcf-product-data.php:352
+#, php-format
+msgid "Leave empty to use parent product origin: %s"
+msgstr ""
+
+#: includes/class-jpwcf-product-data.php:359
+msgid "Use parent product"
+msgstr ""
+
+#: includes/class-jpwcf-product-data.php:478
+msgid "— None —"
+msgstr ""
+
+#: includes/class-jpwcf-product-data.php:522
+#: includes/class-jpwcf-product-data.php:530
+msgid "— No change —"
+msgstr ""
+
+#: includes/class-jpwcf-product-data.php:531
+msgid "— Clear —"
+msgstr ""
+
+#: includes/class-jpwcf-wc-settings.php:151
+msgid "Customs & Import Fees Settings"
+msgstr ""
+
+#: includes/class-jpwcf-wc-settings.php:159
+msgid "Default Product Origin"
+msgstr ""
+
+#: includes/class-jpwcf-wc-settings.php:160
+msgid "Sets the default country of origin for new products. This determines which customs rules apply when products are shipped internationally. Existing products keep their saved origin."
+msgstr ""
+
+#. translators: %s: store country name.
+#: includes/class-jpwcf-wc-settings.php:168
+#, php-format
+msgid "Same as store location (%s)"
+msgstr ""
+
+#: includes/class-jpwcf-wc-settings.php:171
+msgid "No default (set per product)"
+msgstr ""
+
+#: includes/class-jpwcf-wc-settings.php:172
+msgid "Different Country"
+msgstr ""
+
+#: includes/class-jpwcf-wc-settings.php:188
+msgid "Calculate on Original Price"
+msgstr ""
+
+#: includes/class-jpwcf-wc-settings.php:189
+msgid "When enabled, customs fees will be calculated based on the product's regular price, ignoring any discounts or coupons applied. Useful for promotions where you want customers to still pay applicable tariffs based on product value."
+msgstr ""
+
+#: includes/class-jpwcf-wc-settings.php:196
+msgid "Calculate customs fees on original price (before discounts)"
+msgstr ""
+
+#: includes/class-jpwcf-wc-settings.php:198
+msgid "Enable this if you run promotions with discounts but still want to charge customs fees based on the full product value."
+msgstr ""
+
+#: includes/class-jpwcf-wc-settings.php:205
+msgid "Customs Valuation Method"
+msgstr ""
+
+#: includes/class-jpwcf-wc-settings.php:206
+msgid "Choose how the customs value is calculated. FOB (Free On Board) uses product value only. CIF (Cost, Insurance, Freight) includes shipping costs in the customs value. Most countries outside the US use CIF-based valuation."
+msgstr ""
+
+#: includes/class-jpwcf-wc-settings.php:213
+msgid "FOB - Product Value Only"
+msgstr ""
+
+#: includes/class-jpwcf-wc-settings.php:214
+msgid "Calculate customs fees based on product prices only. Used by USA, Canada."
+msgstr ""
+
+#: includes/class-jpwcf-wc-settings.php:218
+msgid "CIF - Include Shipping in Customs Value"
+msgstr ""
+
+#: includes/class-jpwcf-wc-settings.php:219
+msgid "Include shipping costs in the customs value calculation. Used by EU, UK, Australia, Japan, and most other countries."
+msgstr ""
+
+#: includes/class-jpwcf-wc-settings.php:223
+#: includes/class-jpwcf-wc-settings.php:762
+msgid "CIF + Insurance"
+msgstr ""
+
+#: includes/class-jpwcf-wc-settings.php:224
+msgid "As CIF, plus the insurance amount set below."
+msgstr ""
+
+#: includes/class-jpwcf-wc-settings.php:228
+msgid "When CIF is selected, shipping costs are distributed proportionally across products based on their value."
+msgstr ""
+
+#: includes/class-jpwcf-wc-settings.php:236
+msgid "Insurance (CIF + Insurance)"
+msgstr ""
+
+#: includes/class-jpwcf-wc-settings.php:237
+msgid "Used only by CIF + Insurance valuation, globally or on a rule. The insurance amount is this percentage of the product value and is added to the customs value."
+msgstr ""
+
+#: includes/class-jpwcf-wc-settings.php:244
+msgid "Add insurance of"
+msgstr ""
+
+#: includes/class-jpwcf-wc-settings.php:247
+msgid "Off by default: CIF + Insurance then values goods the same as CIF."
+msgstr ""
+
+#: includes/class-jpwcf-wc-settings.php:257
+msgid "Quick Start with Presets"
+msgstr ""
+
+#: includes/class-jpwcf-wc-settings.php:258
+msgid "Load presets to quickly configure common import scenarios:"
+msgstr ""
+
+#: includes/class-jpwcf-wc-settings.php:261
+msgid "-- Select a preset --"
+msgstr ""
+
+#: includes/class-jpwcf-wc-settings.php:268
+#: includes/class-jpwcf-wc-settings.php:715
+msgid "Import Preset Rules"
+msgstr ""
+
+#: includes/class-jpwcf-wc-settings.php:268
+#: includes/class-jpwcf-wc-settings.php:716
+msgid "Add to Existing Rules"
+msgstr ""
+
+#: includes/class-jpwcf-wc-settings.php:270
+#: includes/class-jpwcf-wc-settings.php:720
+msgid "Replace All Rules"
+msgstr ""
+
+#: includes/class-jpwcf-wc-settings.php:284
+msgid "All Rules"
+msgstr ""
+
+#: includes/class-jpwcf-wc-settings.php:285
+msgid "Add New Rule"
+msgstr ""
+
+#: includes/class-jpwcf-wc-settings.php:286
+#: includes/class-jpwcf-wc-settings.php:723
+msgid "Delete All Rules"
+msgstr ""
+
+#: includes/class-jpwcf-wc-settings.php:288
+msgid "Configure customs fee rules based on destination countries, product origins, categories, and HS codes."
+msgstr ""
+
+#: includes/class-jpwcf-wc-settings.php:291
+msgid "Need help getting started?"
+msgstr ""
+
+#: includes/class-jpwcf-wc-settings.php:299
+msgid "Label"
+msgstr ""
+
+#: includes/class-jpwcf-wc-settings.php:300
+msgid "Countries"
+msgstr ""
+
+#: includes/class-jpwcf-wc-settings.php:301
+msgid "Products"
+msgstr ""
+
+#: includes/class-jpwcf-wc-settings.php:302
+msgid "Type"
+msgstr ""
+
+#: includes/class-jpwcf-wc-settings.php:303
+msgid "Rate"
+msgstr ""
+
+#: includes/class-jpwcf-wc-settings.php:304
+msgid "Valuation"
+msgstr ""
+
+#: includes/class-jpwcf-wc-settings.php:305
+msgid "Depends on"
+msgstr ""
+
+#: includes/class-jpwcf-wc-settings.php:306
+msgid "Stacking"
+msgstr ""
+
+#: includes/class-jpwcf-wc-settings.php:307
+msgid "Actions"
+msgstr ""
+
+#: includes/class-jpwcf-wc-settings.php:311
+msgid "Loading rules…"
+msgstr ""
+
+#: includes/class-jpwcf-wc-settings.php:332
+msgid "⚠️ Tax is disabled in WooCommerce!"
+msgstr ""
+
+#. translators: %s: link to the WooCommerce general settings.
+#: includes/class-jpwcf-wc-settings.php:334
+#, php-format
+msgid "Customs fees are added as taxable fees. Please %s to use this plugin."
+msgstr ""
+
+#: includes/class-jpwcf-wc-settings.php:335
+msgid "enable taxes in WooCommerce settings"
+msgstr ""
+
+#: includes/class-jpwcf-wc-settings.php:345
+msgid "Setup Status:"
+msgstr ""
+
+#. translators: 1: products missing an origin, 2: total products.
+#: includes/class-jpwcf-wc-settings.php:348
+#, php-format
+msgid "%1$d of %2$d products need Country of Origin data."
+msgstr ""
+
+#: includes/class-jpwcf-wc-settings.php:352
+msgid "View Products"
+msgstr ""
+
+#: includes/class-jpwcf-wc-settings.php:438
+msgid "⚠️ Rule Stacking Detected"
+msgstr ""
+
+#: includes/class-jpwcf-wc-settings.php:441
+msgid "You have both general (Any → Country) and specific (Country → Country) rules with \"Add\" stacking mode. These will combine unless you set them to \"Exclusive\" or \"Override\" mode."
+msgstr ""
+
+#: includes/class-jpwcf-wc-settings.php:442
+msgid "Example: A general \"Any → US 10%\" rule will add to \"China → US 25%\" if both are in \"Add\" mode."
+msgstr ""
+
+#: includes/class-jpwcf-wc-settings.php:448
+#: includes/class-jpwcf-wc-settings.php:739
+msgid "EU Countries"
+msgstr ""
+
+#. translators: %s: list of countries.
+#: includes/class-jpwcf-wc-settings.php:454
+#, php-format
+msgid "You have multiple rules with \"Add\" stacking mode for %s. These fees will be combined. Consider using \"Exclusive\" or \"Override\" mode if you want only the highest priority rule to apply."
+msgstr ""
+
+#: includes/class-jpwcf-wc-settings.php:469
+msgid "Customs & import fees - Getting started guide"
+msgstr ""
+
+#: includes/class-jpwcf-wc-settings.php:470
+msgid "Close"
+msgstr ""
+
+#: includes/class-jpwcf-wc-settings.php:476
+msgid "Add Country of Origin to products (Products → Edit → Inventory tab)."
+msgstr ""
+
+#: includes/class-jpwcf-wc-settings.php:477
+msgid "Configure rules below or use Quick Start presets."
+msgstr ""
+
+#: includes/class-jpwcf-wc-settings.php:478
+msgid "Rules apply automatically at checkout based on shipping destination."
+msgstr ""
+
+#: includes/class-jpwcf-wc-settings.php:479
+msgid "Customers see fee breakdown on cart and checkout pages."
+msgstr ""
+
+#: includes/class-jpwcf-wc-settings.php:483
+msgid "How rules apply"
+msgstr ""
+
+#: includes/class-jpwcf-wc-settings.php:485
+msgid "\"Any → [Country]\""
+msgstr ""
+
+#: includes/class-jpwcf-wc-settings.php:485
+msgid "ALL imports to that country get the fee."
+msgstr ""
+
+#: includes/class-jpwcf-wc-settings.php:486
+msgid "\"[Country A] → [Country B]\""
+msgstr ""
+
+#: includes/class-jpwcf-wc-settings.php:486
+msgid "Only products from A to B."
+msgstr ""
+
+#: includes/class-jpwcf-wc-settings.php:487
+msgid "Multiple rules for same destination will stack unless set to Override/Exclusive."
+msgstr ""
+
+#: includes/class-jpwcf-wc-settings.php:491
+msgid "Pro tips"
+msgstr ""
+
+#: includes/class-jpwcf-wc-settings.php:493
+msgid "Use priority (0-100) to control rule order - higher numbers apply first."
+msgstr ""
+
+#: includes/class-jpwcf-wc-settings.php:494
+msgid "Category-specific rules override general ones."
+msgstr ""
+
+#: includes/class-jpwcf-wc-settings.php:495
+msgid "Use CSV import/export for bulk updates."
+msgstr ""
+
+#: includes/class-jpwcf-wc-settings.php:496
+msgid "Test rules with different shipping destinations before going live."
+msgstr ""
+
+#: includes/class-jpwcf-wc-settings.php:500
+msgid "Rule stacking modes"
+msgstr ""
+
+#: includes/class-jpwcf-wc-settings.php:502
+#: includes/class-jpwcf-wc-settings.php:772
+msgid "Stack"
+msgstr ""
+
+#: includes/class-jpwcf-wc-settings.php:502
+msgid "Adds with other matching rules."
+msgstr ""
+
+#: includes/class-jpwcf-wc-settings.php:503
+#: includes/class-jpwcf-wc-settings.php:773
+msgid "Override"
+msgstr ""
+
+#: includes/class-jpwcf-wc-settings.php:503
+msgid "Replaces lower priority rules."
+msgstr ""
+
+#: includes/class-jpwcf-wc-settings.php:504
+#: includes/class-jpwcf-wc-settings.php:774
+msgid "Exclusive"
+msgstr ""
+
+#: includes/class-jpwcf-wc-settings.php:504
+msgid "Only this rule applies, ignores all others."
+msgstr ""
+
+#: includes/class-jpwcf-wc-settings.php:509
+msgid "Got it"
+msgstr ""
+
+#: includes/class-jpwcf-wc-settings.php:584
+msgid "The rules could not be read, so they were not changed. Reload the page and try again."
+msgstr ""
+
+#: includes/class-jpwcf-wc-settings.php:609
+#: includes/class-jpwcf-wc-settings.php:727
+msgid "Failed to apply preset."
+msgstr ""
+
+#: includes/class-jpwcf-wc-settings.php:613
+msgid "All rules replaced with preset."
+msgstr ""
+
+#. translators: 1: rules added, 2: duplicates skipped.
+#: includes/class-jpwcf-wc-settings.php:616
+#, php-format
+msgid "Added %1$d new rules. Skipped %2$d duplicates."
+msgstr ""
+
+#: includes/class-jpwcf-wc-settings.php:618
+msgid "All preset rules already exist. No rules added."
+msgstr ""
+
+#. translators: %d: rules added.
+#: includes/class-jpwcf-wc-settings.php:621
+#, php-format
+msgid "%d preset rules added successfully."
+msgstr ""
+
+#: includes/class-jpwcf-wc-settings.php:714
+msgid "Please select a preset first."
+msgstr ""
+
+#: includes/class-jpwcf-wc-settings.php:717
+msgid "Adding preset rules..."
+msgstr ""
+
+#: includes/class-jpwcf-wc-settings.php:718
+msgid "Replacing all rules with preset..."
+msgstr ""
+
+#: includes/class-jpwcf-wc-settings.php:719
+msgid "Click again to confirm"
+msgstr ""
+
+#: includes/class-jpwcf-wc-settings.php:721
+msgid "No rules to delete."
+msgstr ""
+
+#: includes/class-jpwcf-wc-settings.php:722
+msgid "All rules deleted. Remember to click \"Save changes\" to persist."
+msgstr ""
+
+#: includes/class-jpwcf-wc-settings.php:724
+msgid "Click to Confirm Delete"
+msgstr ""
+
+#: includes/class-jpwcf-wc-settings.php:725
+msgid "⚠️ This will delete ALL rules. Click again to confirm."
+msgstr ""
+
+#: includes/class-jpwcf-wc-settings.php:726
+msgid "Remember to click \"Save changes\" to persist."
+msgstr ""
+
+#: includes/class-jpwcf-wc-settings.php:728
+msgid "An error occurred while applying the preset."
+msgstr ""
+
+#: includes/class-jpwcf-wc-settings.php:729
+msgid "Rule saved. Remember to click \"Save changes\" to persist."
+msgstr ""
+
+#: includes/class-jpwcf-wc-settings.php:730
+msgid "Rule deleted. Remember to click \"Save changes\" to persist."
+msgstr ""
+
+#: includes/class-jpwcf-wc-settings.php:731
+msgid "No rules configured. Use the preset loader above or add rules manually."
+msgstr ""
+
+#: includes/class-jpwcf-wc-settings.php:732
+msgid "You have an unsaved rule. If you proceed, your changes to this rule will be lost. Continue?"
+msgstr ""
+
+#: includes/class-jpwcf-wc-settings.php:733
+msgid "Fee label"
+msgstr ""
+
+#: includes/class-jpwcf-wc-settings.php:734
+msgid "Priority (0-100)"
+msgstr ""
+
+#: includes/class-jpwcf-wc-settings.php:735
+msgid "Higher numbers = higher priority"
+msgstr ""
+
+#: includes/class-jpwcf-wc-settings.php:736
+msgid "Higher priority rules are checked first (0-100)"
+msgstr ""
+
+#: includes/class-jpwcf-wc-settings.php:737
+msgid "Any Origin"
+msgstr ""
+
+#: includes/class-jpwcf-wc-settings.php:738
+msgid "Any Destination"
+msgstr ""
+
+#: includes/class-jpwcf-wc-settings.php:740
+msgid "All → All"
+msgstr ""
+
+#: includes/class-jpwcf-wc-settings.php:741
+msgid "Any"
+msgstr ""
+
+#: includes/class-jpwcf-wc-settings.php:742
+msgid "All Products"
+msgstr ""
+
+#: includes/class-jpwcf-wc-settings.php:743
+msgid "By Category"
+msgstr ""
+
+#: includes/class-jpwcf-wc-settings.php:744
+msgid "By HS Code"
+msgstr ""
+
+#: includes/class-jpwcf-wc-settings.php:745
+msgid "Category + HS Code"
+msgstr ""
+
+#: includes/class-jpwcf-wc-settings.php:746
+msgid "Select categories..."
+msgstr ""
+
+#: includes/class-jpwcf-wc-settings.php:747
+msgid "Select categories (optional)"
+msgstr ""
+
+#: includes/class-jpwcf-wc-settings.php:748
+msgid "HS Code (e.g., 6109* or 61,62)"
+msgstr ""
+
+#: includes/class-jpwcf-wc-settings.php:749
+msgid "Not required"
+msgstr ""
+
+#: includes/class-jpwcf-wc-settings.php:750
+msgid "Required *"
+msgstr ""
+
+#: includes/class-jpwcf-wc-settings.php:751
+msgid "Category: Not required / HS Code: Required *"
+msgstr ""
+
+#: includes/class-jpwcf-wc-settings.php:752
+msgid "Both required *"
+msgstr ""
+
+#: includes/class-jpwcf-wc-settings.php:753
+msgid "Select at least one category for this rule."
+msgstr ""
+
+#: includes/class-jpwcf-wc-settings.php:754
+msgid "Enter an HS code pattern for this rule."
+msgstr ""
+
+#. translators: %d: number of further categories.
+#: includes/class-jpwcf-wc-settings.php:756
+#, php-format
+msgid "+%d more"
+msgstr ""
+
+#: includes/class-jpwcf-wc-settings.php:757
+msgid "Percentage"
+msgstr ""
+
+#: includes/class-jpwcf-wc-settings.php:758
+msgid "Flat"
+msgstr ""
+
+#: includes/class-jpwcf-wc-settings.php:759
+msgid "Inherit global"
+msgstr ""
+
+#: includes/class-jpwcf-wc-settings.php:760
+msgid "FOB"
+msgstr ""
+
+#: includes/class-jpwcf-wc-settings.php:761
+msgid "CIF"
+msgstr ""
+
+#: includes/class-jpwcf-wc-settings.php:763
+msgid "CIF + Ins"
+msgstr ""
+
+#: includes/class-jpwcf-wc-settings.php:764
+msgid "Global"
+msgstr ""
+
+#: includes/class-jpwcf-wc-settings.php:765
+msgid "Overrides global valuation"
+msgstr ""
+
+#: includes/class-jpwcf-wc-settings.php:766
+msgid "Overrides global for this rule"
+msgstr ""
+
+#: includes/class-jpwcf-wc-settings.php:767
+msgid "Select fees to include in base"
+msgstr ""
+
+#. translators: %d: number of fees in the base.
+#: includes/class-jpwcf-wc-settings.php:769
+#, php-format
+msgid "+%d fee"
+msgstr ""
+
+#. translators: %d: number of fees in the base.
+#: includes/class-jpwcf-wc-settings.php:771
+#, php-format
+msgid "+%d fees"
+msgstr ""
+
+#: includes/class-jpwcf-wc-settings.php:775
+msgid "Stack (Add to other fees)"
+msgstr ""
+
+#: includes/class-jpwcf-wc-settings.php:776
+msgid "Override (Replace lower priority)"
+msgstr ""
+
+#: includes/class-jpwcf-wc-settings.php:777
+msgid "Exclusive (Only this fee)"
+msgstr ""
+
+#: includes/class-jpwcf-wc-settings.php:778
+msgid "Adds with other matching rules"
+msgstr ""
+
+#: includes/class-jpwcf-wc-settings.php:779
+msgid "Replaces lower priority rules"
+msgstr ""
+
+#: includes/class-jpwcf-wc-settings.php:780
+msgid "Only this rule applies"
+msgstr ""
+
+#: includes/class-jpwcf-wc-settings.php:781
+msgid "Save"
+msgstr ""
+
+#: includes/class-jpwcf-wc-settings.php:782
+msgid "Cancel"
+msgstr ""
+
+#: includes/class-jpwcf-wc-settings.php:783
+msgid "Edit"
+msgstr ""
+
+#: includes/class-jpwcf-wc-settings.php:784
+msgid "Delete"
+msgstr ""
+
+#. translators: %d: rule position in the list.
+#: includes/class-jpwcf-wc-settings.php:786
+#, php-format
+msgid "Rule %d"
+msgstr ""
+
+#: includes/jpwcf-functions.php:96
+msgid "Customs Fees for WooCommerce was replaced by JezPress Woo Custom Fees."
+msgstr ""
+
+#. translators: 1: Required PHP version, 2: Current PHP version
+#: jezpress-woo-custom-fees.php:55
+#, php-format
+msgid "JezPress Woo Custom Fees requires PHP version %1$s or higher. You are running version %2$s. Please upgrade PHP to activate this plugin."
+msgstr ""
+
+#: jezpress-woo-custom-fees.php:149
+msgid "JezPress Woo Custom Fees requires WordPress 6.0 or higher."
+msgstr ""
+
+#: jezpress-woo-custom-fees.php:150
+msgid "Plugin Activation Error"
+msgstr ""
+
+#: templates/order-customs-info.php:21
+msgid "The customs and import fees shown above are estimated based on current rates. Actual fees may vary depending on customs regulations and carrier handling charges."
+msgstr ""
