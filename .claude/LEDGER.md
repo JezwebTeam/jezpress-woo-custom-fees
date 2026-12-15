@@ -20,3 +20,4 @@
 ## Ledger
 | Version | Date | Audit | Shipped | JezPress | Dashboard |
 |---|---|---|---|---|---|
+| 1.0.0 | 2026-12-15 | fixes (8 H) - codex x6, fable x2 (third fable round declined by Abner), smoke pass, staging pass | First release: drop-in replacement for Customs Fees for WooCommerce, with import of its settings, rules and product data | uploaded + verified (keyed updater check skipped - no licence key) | patched |
