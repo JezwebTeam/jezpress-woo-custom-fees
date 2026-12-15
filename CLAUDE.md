@@ -4,8 +4,7 @@
 
 These ship committed in `.claude/` and travel with every plugin scaffolded from this template. They auto-load via the lines below.
 
-@.claude/build-playbook.md
-@.claude/scaffold-standard.md
+@.claude/LEDGER.md
 
 > Phase-specific docs load on demand (not auto-loaded): `.claude/updater-contract.md` (Phase 4), `.claude/audit-guide.md` (every audit gate). The release pipeline (two-layer audit loop → runtime smoke test → staging check → bump → tag → push → upload → changelog → dashboard tabs → release-verifier gate → LEDGER → Google Chat) is the **`/release` skill** (`.claude/skills/release/`). After the first release the plugin trims to the shipped-plugin bundle and auto-loads only `@.claude/LEDGER.md` - see `.claude/README.md`. Build state lives in `PLAN.md`.
 
