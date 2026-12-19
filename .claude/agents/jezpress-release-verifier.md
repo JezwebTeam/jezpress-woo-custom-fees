@@ -37,7 +37,7 @@ Steps are named, not numbered - plugins number their `/release` steps differentl
 | ZIP present | ZIP deleted before verification | rebuild or re-download it from the same tag (the ZIP step), re-run verification |
 | ZIP folder / main file / main file version | wrong or stale ZIP | rebuild/re-download from the release tag; re-upload |
 | ZIP dev material / ZIP vs expected | built from the working tree, or the drop list / release.yml excludes were bypassed; **customers may already have it** | rebuild from the tag, re-upload the same version, tell Abner what leaked |
-| current_version / stable channel / available_versions | upload did not register | re-run the upload step with `--ver X.Y.Z --channel stable` |
+| current_version / stable channel / available_versions | upload did not register | re-run the upload step with `--ver X.Y.Z --channel beta` |
 | owner_email | ownership wiped (MCP `update`) | cannot be self-fixed: admin reassignment on admin.jezpress.com. Stop the release |
 | requires_php / requires_wp (top) | `--sync-metadata` misread the header | raw-API `PATCH /api/dev/plugins/<slug>` with the header values |
 | tested_wp | `WC tested up to` shadowed `Tested up to` | raw-API top-level PATCH `{"tested_wp": "..."}`; the CLI `--tested-wp` does nothing; not a per-version field |

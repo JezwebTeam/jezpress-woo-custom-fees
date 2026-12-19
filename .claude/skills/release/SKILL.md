@@ -167,7 +167,7 @@ Run as separate commands (a combined `rm && mkdir && download && upload` chain g
 ```bash
 mkdir -p /tmp/rel<XYZ>
 gh release download vX.Y.Z --repo JezwebTeam/jezpress-woo-custom-fees --dir /tmp/rel<XYZ> --clobber
-jezpress plugins upload jezpress-woo-custom-fees /tmp/rel<XYZ>/jezpress-woo-custom-fees-X.Y.Z.zip --ver X.Y.Z --channel stable --sync-metadata
+jezpress plugins upload jezpress-woo-custom-fees /tmp/rel<XYZ>/jezpress-woo-custom-fees-X.Y.Z.zip --ver X.Y.Z --channel beta --sync-metadata
 ```
 
 **Keep the ZIP until step 10 passes** - the verifier compares its file list with what `release.yml` should have built from the tag.
